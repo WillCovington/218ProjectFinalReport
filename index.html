@@ -62,7 +62,7 @@
 
     <section class="section section-paper" id="story">
       <div class="wrap">
-        <div class="section-heading"><div><p class="kicker">01 / THE IDEA</p><h2>A game with an<br><em>engineering core.</em></h2></div><p class="heading-aside">Physical gestures become digital events. Those events drive light, sound, a moving timer arm, and a treat-dispenser mechanism.</p></div>
+        <div class="section-heading"><div><p class="kicker">01 / THE IDEA</p><h2>A game with an<br><em>engineering core.</em></h2></div></div>
         <div class="overview-grid">
           <div class="overview-feature">
             <span class="micro-label">HOW TO PLAY</span>
@@ -137,24 +137,41 @@
       </div>
     </section>
 
-    <!-- SECTION 03: Keep electrical schematics and all firmware pin assignments together. -->
-    <section class="section section-dark hardware-section electrical-section" id="electrical">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><p class="kicker kicker-lime">03 / ELECTRICAL DESIGN</p><h2>Electrical<br><em>system.</em></h2></div>
-          <p class="heading-aside">The final wiring schematic and a reference pinout for the PIC32MX170F256B. Replace the diagram with your exported schematic and verify the table against the completed build.</p>
-        </div>
 
-        <figure class="electrical-figure" aria-label="Final electrical schematic placeholder">
-          <div class="media-slot electrical-media-slot" data-media-slot>
-            <img src="assets/schematics/full-system.png" alt="Full electrical schematic with PIC32, sensors, servos, LED shift register and buzzer" loading="lazy">
-            <div class="slot-placeholder">
-              <span class="slot-icon" aria-hidden="true">▦</span>
-              <strong>ADD YOUR COMPLETE ELECTRICAL SCHEMATIC</strong>
-              <span>One image showing inputs, outputs, power and interconnections</span>
-              <code>assets/schematics/full-system.png</code>
-            </div>
-          </div>
+<!-- SECTION 03: Electrical Design -->
+<section class="section section-dark hardware-section electrical-section" id="electrical">
+  <div class="wrap">
+    <div class="section-heading">
+      <div>
+        <p class="kicker kicker-lime">03 / ELECTRICAL DESIGN</p>
+        <h2>Electrical<br><em>system.</em></h2>
+      </div>
+      <p class="heading-aside">
+        The final wiring schematic and a reference pinout for the PIC32MX170F256B.
+      </p>
+    </div>
+
+    <!-- Electrical Schematic -->
+    <figure class="electrical-figure">
+
+      <img
+        src="assets/schematics/full-system.png"
+        alt="Complete electrical schematic showing PIC32, sensors, servos, LED shift register and buzzer"
+        class="electrical-schematic-image"
+      >
+
+      <figcaption>
+        <span>FIG. 02</span>
+        <div>
+          <strong>Complete circuit schematic</strong>
+          <small>Final electrical design and wiring connections</small>
+        </div>
+      </figcaption>
+
+    </figure>
+
+    <!-- KEEP YOUR EXISTING PIN ASSIGNMENT TABLE BELOW -->
+
           <figcaption><span>FIG. 02</span><div><strong>Complete circuit schematic</strong><small>Export the final circuit drawing as a high-resolution PNG</small></div></figcaption>
         </figure>
 
@@ -230,17 +247,27 @@
       <div class="wrap">
         <div class="section-heading">
           <div><p class="kicker">05 / STATE MACHINE</p><h2>The System's<br><em>State Breakdown</em></h2></div>
-          <p class="heading-aside">Add the final state-machine diagram here. Include the named states, events, guard conditions, and timer-driven transitions from your completed design.</p>
         </div>
-        <div class="state-image-slot" data-media-slot>
-          <img src="assets/diagrams/final-state-diagram.png" alt="Final finite state machine diagram for Cucumber Cutting Frenzy" loading="lazy">
-          <div class="state-fallback state-diagram-placeholder">
-            <span class="slot-icon" aria-hidden="true">◇</span>
-            <strong>STATE MACHINE DIAGRAM</strong>
-            <p>Reserved for your team's official state diagram.</p>
-            <code>assets/diagrams/final-state-diagram.png</code>
-          </div>
-        </div>
+        <figure class="state-diagram-figure">
+        <img
+            src="assets/diagrams/final-state-diagram.png"
+            alt="Cucumber Cutting Frenzy state machine diagram"
+            style="
+                display: block;
+                width: 100%;
+                height: auto;
+                object-fit: contain;
+                border-radius: 8px;
+            "
+        >
+        <figcaption style="
+            margin-top: 12px;
+            text-align: center;
+            font-size: 14px;
+        ">
+            Figure: Cucumber Cutting Frenzy State Machine
+        </figcaption>
+    </figure>
         <div class="transition-breakdown">
           <p class="micro-label">IMPORTANT TRANSITIONS</p>
           <h3>What happens outside the normal flow?</h3>
@@ -305,12 +332,78 @@ ON COUNTDOWN TIMEOUT:
       </div>
     </section>
 
-    <section class="section section-soft" id="gallery">
-      <div class="wrap">
-        <div class="section-heading"><div><p class="kicker">07 / PROJECT GALLERY</p><h2>The proof is<br>in the <em>prototype.</em></h2></div><p class="heading-aside">Add photographs of the finished project, the build process, and the game in use. Testing documentation can be added in a later revision.</p></div>
-        <div class="gallery-grid"><figure class="media-card gallery-main"><div class="media-slot" data-media-slot><img src="assets/images/final-build.jpg" alt="Photograph of the completed Cucumber Cutting Frenzy game" loading="lazy"><div class="slot-placeholder"><span class="slot-icon">◫</span><strong>THE COMPLETED BUILD</strong><span>Hero photo of the final assembled project</span><code>assets/images/final-build.jpg</code></div></div><figcaption><span>FIG. 06</span><div><strong>Final prototype</strong><small>Show the full experience and enclosure</small></div></figcaption></figure><figure class="media-card"><div class="media-slot" data-media-slot><img src="assets/images/workbench.jpg" alt="Workbench photograph showing prototype wiring and assembly" loading="lazy"><div class="slot-placeholder"><span class="slot-icon">⌁</span><strong>ON THE BENCH</strong><span>Intermediate wiring, assemblies, and tests</span><code>assets/images/workbench.jpg</code></div></div><figcaption><span>FIG. 07</span><div><strong>Prototype and integration</strong><small>Document the build process</small></div></figcaption></figure><figure class="media-card"><div class="media-slot" data-media-slot><img src="assets/images/gameplay.jpg" alt="Photograph of someone playing the completed game" loading="lazy"><div class="slot-placeholder"><span class="slot-icon">∿</span><strong>GAMEPLAY MOMENT</strong><span>Player interacting with the completed game</span><code>assets/images/gameplay.jpg</code></div></div><figcaption><span>FIG. 08</span><div><strong>Gameplay experience</strong><small>Capture the player interface in action</small></div></figcaption></figure></div>
-      </div>
-    </section>
+
+<!-- SECTION 07: PROJECT GALLERY -->
+<section class="section section-soft gallery-section" id="gallery">
+    <div class="wrap">
+
+        <div class="section-heading">
+            <div>
+                <p class="kicker">07 / PROJECT GALLERY</p>
+                <h2>
+                    The proof is<br>
+                    in the <em>gameplay.</em>
+                </h2>
+            </div>
+
+        </div>
+
+        <!-- Your existing gallery-grid goes below -->
+
+    
+<div class="gallery-grid">
+
+    <!-- FINAL PROTOTYPE -->
+    <figure class="media-card gallery-main">
+        <img
+            src="assets/images/final-build.jpg"
+            alt="Completed Cucumber Cutting Frenzy game"
+            class="gallery-photo"
+        >
+        <figcaption>
+            <span>FIG. 06</span>
+            <div>
+                <strong>Final prototype</strong>
+                <small>Completed game and enclosure</small>
+            </div>
+        </figcaption>
+    </figure>
+
+    <!-- PROTOTYPE / INTEGRATION -->
+    <figure class="media-card">
+        <img
+            src="assets/images/workbench.jpg"
+            alt="Cucumber Cutting Frenzy Breakingg Down"
+            style="width:100%; height:auto; display:block;"
+        >
+        <figcaption>
+            <span>FIG. 07</span>
+            <div>
+                <strong>Prototype and integration</strong>
+                <small>The gang when our project needed some impromptu love and care</small>
+            </div>
+        </figcaption>
+    </figure>
+
+    <!-- GAMEPLAY -->
+    <figure class="media-card">
+        <img
+            src="assets/images/gameplay.jpg"
+            alt="Cucumber Cutting Frenzy gameplay explanation"
+            style="width:100%; height:auto; display:block;"
+        >
+        <figcaption>
+            <span>FIG. 08</span>
+            <div>
+                <strong>Gameplay experience</strong>
+                <small>Will giving a breakdown of how the game works</small>
+            </div>
+        </figcaption>
+    </figure>
+
+</div>
+</section>
+
 
     <section class="closing section-dark" id="team"><div class="wrap closing-grid"><div><p class="kicker kicker-lime">08 / REFLECTION</p><h2>Built to play.<br><em>Designed to learn.</em></h2><p>This project brings together real-time software, sensor characterization, electrical integration, and mechanical design through one interactive experience.</p><div class="closing-actions"><a class="btn btn-lime" href="https://github.com/Sanjith1009/cucumber-cutting-frenzy" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a><a class="btn btn-outline-light" href="#top">Back to top ↑</a></div></div><aside class="closing-note"><span>YOUR FINAL WORD</span><h3>Lessons learned &amp; team credits</h3><p><strong>ADD:</strong> your project team, individual responsibilities, course details, a short reflection on the toughest engineering challenge, and what you would improve in a second revision.</p></aside></div></section>
   </main>

@@ -587,3 +587,126 @@ button { cursor: pointer; }
 .game-hud strong > span {font:inherit;color:inherit;letter-spacing:inherit;}
 .knife-rig {top:19%;}
 @media (max-width:620px) {.knife-rig{top:23%;}}
+
+
+/* =========================================
+   GALLERY - FINAL LAYOUT FIX
+   ========================================= */
+
+/* Main gallery layout */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+}
+
+/* Figure 6 spans both rows */
+.gallery-grid .gallery-main {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Figure 6 image fills the available height */
+.gallery-grid .gallery-main > img {
+    display: block;
+    width: 100%;
+    height: 0;
+    min-height: 0;
+    flex: 1 1 0;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Keep the Figure 6 caption at the bottom */
+.gallery-grid .gallery-main > figcaption {
+    flex: 0 0 auto;
+}
+
+/* Figures 7 and 8 */
+.gallery-grid .media-card:not(.gallery-main) > img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* All captions */
+.gallery-grid .media-card figcaption {
+    background: #ffffff;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid .gallery-main {
+        grid-row: auto;
+        display: block;
+    }
+
+    .gallery-grid .gallery-main > img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+}
+
+
+/* Figure 6: Vertically center image without cropping */
+.gallery-grid .gallery-main {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Keep original image proportions */
+.gallery-grid .gallery-main > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+/* Center the image within the available space */
+.gallery-grid .gallery-main > img {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+/* Keep caption at the bottom of the card */
+.gallery-grid .gallery-main > figcaption {
+    flex-shrink: 0;
+    margin-top: 0;
+}
+
+
+/* =========================================
+   ELECTRICAL SCHEMATIC
+   ========================================= */
+
+.electrical-schematic-figure {
+    margin: 24px 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dce4d6;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.electrical-schematic-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+}
+
+.electrical-schematic-figure figcaption {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #64766b;
+}
