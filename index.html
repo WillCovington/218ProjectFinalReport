@@ -21,7 +21,6 @@
       <button class="menu-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation" id="menuToggle"><span></span><span></span><span></span></button>
       <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
         <a href="#overview">Overview</a>
-        <a href="#process">Process</a>
         <a href="#electrical">Electrical</a>
         <a href="#mechanical">Mechanical</a>
         <a href="#states">State machine</a>
@@ -121,21 +120,9 @@
             <p class="game-disclaimer">A browser recreation of the physical game, inspired by the finished prototype. The real game uses capacitive touch, a break-beam, a chop switch and servo control.</p>
           </div>
         </div>
-      </div>
+      </div><section class="section section-soft" id="process"></section>
     </section>
 
-    <section class="section section-soft" id="process">
-      <div class="wrap">
-        <div class="section-heading"><div><p class="kicker">02 / DESIGN JOURNEY</p><h2>From concept<br>to <em>prototype.</em></h2></div><p class="heading-aside">A ready-made framework for documenting decisions, iteration, setbacks, and what finally worked. Replace the highlighted notes with your own narrative.</p></div>
-        <div class="process-grid">
-          <article class="process-card"><span class="process-num">01 <span>↗</span></span><div class="process-symbol">✦</div><h3>Concept &amp; requirements</h3><p>Define the intended player experience, scoring rules, feedback, and safety requirements.</p><div class="edit-note"><strong>ADD YOUR NOTES</strong><span>Original concept, constraints, sketch, and division of team responsibilities.</span></div></article>
-          <article class="process-card"><span class="process-num">02 <span>↗</span></span><div class="process-symbol">⌁</div><h3>Subsystem prototyping</h3><p>Validate sensing, PWM servo control, serial diagnostics, and LED shift-register communication separately.</p><div class="edit-note"><strong>ADD YOUR NOTES</strong><span>Prototype photos, early measurements, successful tests, and design trade-offs.</span></div></article>
-          <article class="process-card"><span class="process-num">03 <span>↗</span></span><div class="process-symbol">⊞</div><h3>System integration</h3><p>Connect hardware drivers to the event-driven game logic and coordinate timers, services, and user feedback.</p><div class="edit-note"><strong>ADD YOUR NOTES</strong><span>ADC sharing, event handling, unexpected behavior, and integration fixes.</span></div></article>
-          <article class="process-card"><span class="process-num">04 <span>↗</span></span><div class="process-symbol">↺</div><h3>Testing &amp; iteration</h3><p>Calibrate touch detection, servo travel, difficulty thresholds, and the complete game sequence.</p><div class="edit-note"><strong>ADD YOUR NOTES</strong><span>Final calibration values, reliability tests, lessons learned, and future improvements.</span></div></article>
-        </div>
-        <div class="story-insert"><span class="insert-icon" aria-hidden="true">＋</span><div><strong>YOUR DESIGN STORY GOES HERE</strong><p>Replace this paragraph with a deeper account of the design evolution: what changed between the initial idea, first schematic, prototype, and final demonstration. Include specific evidence and decisions, rather than just a chronological list.</p></div><span class="insert-file">EDIT: index.html · #process</span></div>
-      </div>
-    </section>
 
 
 <!-- SECTION 03: Electrical Design -->
@@ -143,7 +130,7 @@
   <div class="wrap">
     <div class="section-heading">
       <div>
-        <p class="kicker kicker-lime">03 / ELECTRICAL DESIGN</p>
+        <p class="kicker kicker-lime">02 / ELECTRICAL DESIGN</p>
         <h2>Electrical<br><em>system.</em></h2>
       </div>
       <p class="heading-aside">
@@ -209,7 +196,7 @@
     <section class="section section-paper" id="mechanical">
       <div class="wrap">
         <div class="section-heading">
-          <div><p class="kicker">04 / MECHANICAL DESIGN</p><h2>Mechanical<br><em>system.</em></h2></div>
+          <div><p class="kicker">03 / MECHANICAL DESIGN</p><h2>Mechanical<br><em>system.</em></h2></div>
           <p class="heading-aside">Document the enclosure, knife mechanism, moving timer arm, and treat dispenser. The panels below are reserved for real build photos or CAD views.</p>
         </div>
         <div class="schematic-grid">
@@ -246,7 +233,7 @@
     <section class="section section-soft" id="states">
       <div class="wrap">
         <div class="section-heading">
-          <div><p class="kicker">05 / STATE MACHINE</p><h2>The System's<br><em>State Breakdown</em></h2></div>
+          <div><p class="kicker">04 / STATE MACHINE</p><h2>The System's<br><em>State Breakdown</em></h2></div>
         </div>
         <figure class="state-diagram-figure">
         <img
@@ -283,7 +270,7 @@
     <section class="section section-paper" id="firmware">
       <div class="wrap">
         <div class="section-heading">
-          <div><p class="kicker">06 / SOFTWARE ARCHITECTURE</p><h2>Code that works<br><em>in concert.</em></h2></div>
+          <div><p class="kicker">05 / SOFTWARE ARCHITECTURE</p><h2>Code that works<br><em>in concert.</em></h2></div>
           <p class="heading-aside">The PIC32 runs an Events and Services framework. Choose a service below to see a readable pseudocode breakdown of how it handles events, timers, and output behavior.</p>
         </div>
         <div class="firmware-layout">
@@ -382,7 +369,7 @@
 
         <div class="section-heading">
             <div>
-                <p class="kicker">07 / PROJECT GALLERY</p>
+                <p class="kicker">06 / PROJECT GALLERY</p>
                 <h2>
                     The proof is<br>
                     in the <em>gameplay.</em>
@@ -448,7 +435,7 @@
 </section>
 
 
-    <section class="closing section-dark" id="team"><div class="wrap closing-grid"><div><p class="kicker kicker-lime">08 / REFLECTION</p><h2>Built to play.<br><em>Designed to learn.</em></h2><p>This project brings together real-time software, sensor characterization, electrical integration, and mechanical design through one interactive experience.</p><div class="closing-actions"><a class="btn btn-lime" href="https://github.com/Sanjith1009/cucumber-cutting-frenzy" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a><a class="btn btn-outline-light" href="#top">Back to top ↑</a></div></div>
+    <section class="closing section-dark" id="team"><div class="wrap closing-grid"><div><p class="kicker kicker-lime">07 / REFLECTION</p><h2>Built to play.<br><em>Designed to learn.</em></h2><p>This project brings together real-time software, sensor characterization, electrical integration, and mechanical design through one interactive experience.</p><div class="closing-actions"><a class="btn btn-lime" href="https://github.com/Sanjith1009/cucumber-cutting-frenzy" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a><a class="btn btn-outline-light" href="#top">Back to top ↑</a></div></div>
 <aside class="closing-note">
     <span>OUR FINAL WORD</span>
     <h3>Lessons Learned &amp; Team Credits</h3>
