@@ -587,3 +587,161 @@ button { cursor: pointer; }
 .game-hud strong > span {font:inherit;color:inherit;letter-spacing:inherit;}
 .knife-rig {top:19%;}
 @media (max-width:620px) {.knife-rig{top:23%;}}
+/* ====================================================
+   SUPPORTING MODULES PANEL (LIGHTER-GREEN VARIANT)
+   Displayed beneath the main service pseudocode card
+   and above the "Behind the Scenes" architecture note.
+   ==================================================== */
+.supporting-modules {
+  margin-top: 32px;
+}
+.supporting-modules[hidden] {
+  display: none;
+}
+.supporting-modules-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.supporting-modules-header .micro-label {
+  color: #356747;
+  font-size: 12px;
+  letter-spacing: .14em;
+}
+.supporting-modules-sub {
+  font: 700 11px var(--mono);
+  color: #66806c;
+  letter-spacing: .04em;
+}
+.supporting-modules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.supporting-card {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #356952;
+  background: #1d4635;
+  color: #f3fbf2;
+  box-shadow: 14px 14px 0 #dde7d7;
+}
+.supporting-topbar {
+  min-height: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #356952;
+  background: #24533f;
+  padding: 0 20px;
+  font: 700 11px var(--mono);
+  color: #d6f0d8;
+}
+.supporting-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.supporting-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+.supporting-module-name {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 12px;
+}
+.supporting-module-file {
+  color: var(--lime);
+  font-size: 11px;
+}
+.supporting-role-bar {
+  padding: 15px 24px;
+  background: #295d47;
+  border-bottom: 1px solid #356952;
+  color: #d7eed9;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.supporting-note {
+  margin: 16px 24px 0;
+  padding: 12px 16px;
+  background: rgba(192, 244, 134, 0.13);
+  border-left: 3px solid var(--lime);
+  border-radius: 0 4px 4px 0;
+  color: #e6f8e7;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.supporting-note strong {
+  color: var(--lime);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  margin-right: 6px;
+}
+.supporting-pseudo-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 24px 0;
+  color: #a4cda9;
+  font: 800 9px var(--mono);
+  letter-spacing: .07em;
+}
+.supporting-card pre {
+  margin: 0;
+  padding: 16px 24px 26px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #ecfbee;
+  font: 12px/1.8 var(--mono);
+  tab-size: 4;
+}
+.supporting-footer {
+  padding: 14px 21px;
+  border-top: 1px solid #356952;
+  background: #24533f;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  color: #b4d9b8;
+  font: 800 9px var(--mono);
+  letter-spacing: .07em;
+}
+@media (max-width: 560px) {
+  .supporting-card {
+    box-shadow: none;
+  }
+  .supporting-topbar {
+    padding: 10px 15px;
+  }
+  .supporting-role-bar {
+    padding: 13px 17px;
+    font-size: 12px;
+  }
+  .supporting-note {
+    margin: 14px 17px 0;
+    padding: 10px 13px;
+  }
+  .supporting-pseudo-label {
+    padding-inline: 17px;
+  }
+  .supporting-card pre {
+    padding: 15px 17px 22px;
+    font-size: 11px;
+  }
+  .supporting-footer {
+    padding: 12px 17px;
+  }
+}
