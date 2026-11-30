@@ -302,31 +302,74 @@
               <p id="serviceRole" aria-live="polite">Selects difficulty and starts the game only after a completed countdown.</p>
             </div>
             <div class="pseudo-label"><span>PSEUDOCODE / LOGIC OVERVIEW</span><span>NOT COMPILED C</span></div>
-            <pre id="codeExample"><code id="servicePseudocode">ON INITIALIZE OR RESET:
-    stop old timers and active services
-    park timer arm
-    read potentiometer
-    choose difficulty 1 through 5
-    set required chops = difficulty × 5
-    update LED difficulty display
-
-ON POTENTIOMETER CHANGE (while selecting):
-    update difficulty and LED display
-    play difficulty feedback sound
-
-ON HANDLE TOUCH (while selecting):
-    start 3-second countdown and audio
-
-ON HANDLE RELEASE (during countdown):
-    cancel countdown and stop audio
-    return to selection
-
-ON COUNTDOWN TIMEOUT:
-    start 60-second gameplay timer
-    notify PlayService and DeadmanHandling</code></pre>
+            <pre id="codeExample"><code id="servicePseudocode">- Setup Service
+  - Potentiometer to Difficulty Level Helper Function
+    - ADC value passed in
+    - If ADC &gt; 1023 (max for potentiometer)
+      - Set ADC = 1023
+    - Return ADC times 5 divided by 1024 + 1 (conversion formula to level select)
+  - Calculate Difficulty Helper Function
+    - Level passed in
+    - Check to make sure level is within 1 and 5
+    - Return 20 times level (20 chop incremental difficulty)
+  - Set Difficulty Helper Function
+    - Level passed in
+    - Ensure level is within 1 and 5
+    - Set cut threshold to CalculateDifficulty(Level)
+    - Set LED lit up count in LED Service to Level
+  - Enter Selection Mode Helper Function
+    - Stop the countdown timer and the play timer
+    - Post a not playing event to the play service
+    - Send a reset event to the Treat service
+    - Enter select mode
+    - Move timer arm to the setup position
+    - Set difficulty level based on potentiometer reading using helper functions
+  - Start Countdown Helper Function
+    - Ensure we were in Setup mode
+    - Go into countdown mode
+    - Post an audio event for 3 2 1 GO
+    - Initialize the countdown timer
+  - Start Gameplay Helper Function
+    - Ensure we were in countdown mode
+    - Go into setup game mode
+    - Start the play timer
+    - Post to play service with the cut threshold as an event parameter
+    - Post to the deadman service to indicate we have begun play
+  - Init Setup Service
+    - Post init event to itself
+  - Run Setup Service
+    - Case event is init
+      - Move treat servo
+      - Enter selection mode
+    - Case event is start button or reset event (Reset state)
+      - Enter select mode
+    - Case event is potentiometer change (difficulty select active state)
+      - If we are in select mode
+        - Get level from event parameter
+        - Ensure level is within 1 and 5
+        - Set difficulty level
+        - Play difficulty change beep by posting audio event
+    - Case event is handle touch (countdown start state)
+      - Start countdown helper function
+    - Case event is handle release
+      - If we are in countdown mode
+        - Stop the countdown timer
+        - Go into select mode
+        - Post a stop audio
+    - Case event is countdownTimer timeout (play start state)
+      - Start Gameplay Helper Function
+  - Post Setup Service
+    - Post event to itself</code></pre>
             <div class="code-footer"><span id="serviceEvents">ES_POTENTIOMETER · ES_HANDLE_TOUCH · COUNTDOWN_TIMER</span><span>PROJECT PSEUDOCODE</span></div>
             <div class="code-explain"><h3 id="serviceExplanationTitle">SetupService: how a round begins</h3><p id="serviceExplanation">This summary follows the event handling in SetupService.c. The final source code remains the authority for implementation details.</p><a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy" target="_blank" rel="noopener noreferrer">Explore the project repository <span aria-hidden="true">↗</span></a></div>
           </div>
+        </div>
+        <div class="supporting-modules" id="supportingModulesSection" hidden>
+          <div class="supporting-modules-header">
+            <span class="micro-label">SUPPORTING MODULES</span>
+            <span class="supporting-modules-sub" id="supportingModulesSub">Hardware driver modules used by this service</span>
+          </div>
+          <div class="supporting-modules-list" id="supportingModulesList"></div>
         </div>
         <div class="architecture-note"><span>BEHIND THE SCENES</span><p><strong>Additional modules:</strong> <code>EventCheckers.c</code>, <code>KnifeCapSensor.c</code>, <code>CapSense.c</code>, <code>ServoControl.c</code>, <code>LEDService.c</code>, <code>ShiftRegister.c</code>, <code>Potentiometer.c</code>, and <code>SerialUART.c</code>. These convert physical signals into events and drive the hardware. The dropdown also includes <code>LEDService</code> as a support module.</p></div>
       </div>
