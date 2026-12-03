@@ -157,7 +157,7 @@
           <div class="pinout-intro">
             <p class="micro-label">PINOUT REFERENCE</p>
             <h3>PIC32 pin assignments</h3>
-            <p>This table combines the connected sensors and actuators with signal direction and classification. It reflects the shared firmware; validate against the final physical wiring.</p>
+            <p>The table identifies PIC32 pins used in the electrical schematic, their connected subsystems, and signal types.</p>
           </div>
           <div class="pinout-table-scroll">
             <table class="pinout-table">
@@ -169,17 +169,19 @@
                 <tr><td><strong>RB9</strong><small>Pin 18</small></td><td>Knife / chop pushbutton</td><td><span class="io-chip input">Input</span></td><td>Digital</td></tr>
                 <tr><td><strong>RB3</strong><small>Pin 7 · OC1</small></td><td>Timer-arm servo control</td><td><span class="io-chip output">Output</span></td><td>Digital PWM</td></tr>
                 <tr><td><strong>RB5</strong><small>Pin 14 · OC2</small></td><td>Treat-dispenser servo control</td><td><span class="io-chip output">Output</span></td><td>Digital PWM</td></tr>
-                <tr><td><strong>RA2</strong><small>Pin 9 · OC4</small></td><td>Piezo buzzer drive</td><td><span class="io-chip output">Output</span></td><td>Digital PWM</td></tr>
+                <tr><td><strong>RB4</strong><small>Pin 11</small></td><td>Buzzer driver MOSFET gate</td><td><span class="io-chip output">Output</span></td><td>Digital control / tone drive</td></tr>
+                <tr><td><strong>RB13*</strong><small>Pin 24</small></td><td>IR break-beam emitter drive</td><td><span class="io-chip output">Output</span></td><td>Digital</td></tr>
                 <tr><td><strong>RB6</strong><small>Pin 15 · SDO2</small></td><td>74HC595 LED register — serial data</td><td><span class="io-chip output">Output</span></td><td>Digital (SPI2)</td></tr>
                 <tr><td><strong>RB15</strong><small>Pin 26 · SCK2</small></td><td>74HC595 LED register — shift clock</td><td><span class="io-chip output">Output</span></td><td>Digital (SPI2)</td></tr>
                 <tr><td><strong>RB11</strong><small>Pin 22</small></td><td>74HC595 LED register — latch</td><td><span class="io-chip output">Output</span></td><td>Digital (GPIO)</td></tr>
-                <tr><td><strong>RA3</strong><small>Pin 10 · U2TX</small></td><td>Serial diagnostics to computer</td><td><span class="io-chip output">Output</span></td><td>Digital (UART2 TX)</td></tr>
-                <tr><td><strong>RB8</strong><small>Pin 17 · U2RX</small></td><td>Serial commands from computer</td><td><span class="io-chip input">Input</span></td><td>Digital (UART2 RX)</td></tr>
               </tbody>
             </table>
           </div>
         </div>
-        <p class="hardware-note">* Earlier hardware discussions mentioned RB13 for the break-beam, while the shared firmware checks RB10. Confirm the final receiver connection before publishing. The six LEDs are driven through the 74HC595 shift register rather than six independent PIC32 pins.</p>
+      <p class="hardware-note">
+          *The break-beam receiver is read on RB10, while RB13 drives
+          the infrared emitter.
+      </p>
       </div>
     </section>
 
@@ -188,7 +190,7 @@
       <div class="wrap">
         <div class="section-heading">
           <div><p class="kicker">03 / MECHANICAL DESIGN</p><h2>Mechanical<br><em>system.</em></h2></div>
-          <p class="heading-aside">Document the enclosure, knife mechanism, moving timer arm, and treat dispenser. The panels below are reserved for real build photos or CAD views.</p>
+          <p class="heading-aside">The completed assembly combines a knife interface, a servo-driven timer arm, and a treat dispenser within the game enclosure.</p>
         </div>
         <div class="schematic-grid">
           <figure class="media-card media-card-large">
@@ -212,9 +214,15 @@
           </figure>
         </div>
         <div class="story-insert mechanical-notes">
-          <span class="insert-icon" aria-hidden="true">＋</span>
-          <div><strong>ADD YOUR MECHANICAL DESIGN RATIONALE</strong><p>Explain material choices, fabrication, prototype revisions, mounting constraints, and how you calibrated the servo arms and treat path.</p></div>
-          <span class="insert-file">EDIT: index.html · #mechanical</span>
+          <span class="insert-icon" aria-hidden="true">⌁</span>
+          <div>
+              <strong>MECHANICAL INTEGRATION</strong>
+              <p>
+                  The assembled prototype brings together the knife interface,
+                  servo-operated timer arm, and treat dispenser. The gallery
+                  includes photographs of the finished system and its development.
+              </p>
+          </div>
         </div>
       </div>
     </section>
@@ -450,7 +458,7 @@
             <span>FIG. 07</span>
             <div>
                 <strong>Prototype and integration</strong>
-                <small>The gang when our project needed some impromptu love and care</small>
+                <small>The gang when our project needed some impromptu love and care (cr. Joshua Phelps).</small>
             </div>
         </figcaption>
     </figure>
@@ -466,7 +474,7 @@
             <span>FIG. 08</span>
             <div>
                 <strong>Gameplay experience</strong>
-                <small>Will giving a breakdown of how the game works</small>
+                <small>Will giving a breakdown of how the game works (cr. Joshua Phelps).</small>
             </div>
         </figcaption>
     </figure>
