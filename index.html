@@ -406,7 +406,103 @@
           </div>
           <div class="supporting-modules-list" id="supportingModulesList"></div>
         </div>
-        <div class="architecture-note"><span>BEHIND THE SCENES</span><p><strong>Additional modules:</strong> <code>EventCheckers.c</code>, <code>KnifeCapSensor.c</code>, <code>CapSense.c</code>, <code>ServoControl.c</code>, <code>LEDService.c</code>, <code>ShiftRegister.c</code>, <code>Potentiometer.c</code>, and <code>SerialUART.c</code>. These convert physical signals into events and drive the hardware. The dropdown also includes <code>LEDService</code> as a support module.</p></div>
+
+    <!-- SOURCE CODE AND HEADER FILES -->
+    <div class="source-files-section">
+
+        <div class="source-files-heading">
+            <span class="micro-label">SOURCE CODE REFERENCE</span>
+            <h3>Source Code &amp; Header Files</h3>
+            <p>
+                The full source code for Cucumber Cutting Frenzy is available below. 
+            </p>
+        </div>
+
+        <div class="source-files-grid">
+
+            <div class="source-file-card">
+                <span class="source-file-type">PROJECT HEADERS / .H</span>
+                <h4>Project Header Files</h4>
+                <p>
+                    Function declarations, shared definitions,
+                    constants, and interfaces for the game's
+                    software modules.
+                </p>
+                <a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy/tree/main/ProjectHeaders"
+                  target="_blank" rel="noopener noreferrer">
+                    View ProjectHeaders ↗
+                </a>
+            </div>
+
+            <div class="source-file-card">
+                <span class="source-file-type">PROJECT SOURCE / .C</span>
+                <h4>Project Source Files</h4>
+                <p>
+                    Implementations of the game services,
+                    event checkers, sensors, servo control,
+                    and other hardware drivers.
+                </p>
+                <a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy/tree/main/ProjectSource"
+                  target="_blank" rel="noopener noreferrer">
+                    View ProjectSource ↗
+                </a>
+            </div>
+
+            <div class="source-file-card">
+                <span class="source-file-type">FRAMEWORK HEADERS / .H</span>
+                <h4>Framework Header Files</h4>
+                <p>
+                    Interfaces and definitions for the underlying
+                    Events and Services framework.
+                </p>
+                <a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy/tree/main/FrameworkHeaders"
+                  target="_blank" rel="noopener noreferrer">
+                    View FrameworkHeaders ↗
+                </a>
+            </div>
+
+            <div class="source-file-card">
+                <span class="source-file-type">FRAMEWORK SOURCE / .C</span>
+                <h4>Framework Source Files</h4>
+                <p>
+                    Source code supporting event distribution,
+                    service execution, timers, and other
+                    framework functionality.
+                </p>
+                <a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy/tree/main/FrameworkSource"
+                  target="_blank" rel="noopener noreferrer">
+                    View FrameworkSource ↗
+                </a>
+            </div>
+
+        </div>
+
+        <div class="source-module-list">
+            <h4>Documented Project Modules</h4>
+            <p>
+                The following project source modules are described
+                in the software architecture and pseudocode above.
+            </p>
+
+            <ul>
+                <li><code>SetupService.c</code></li>
+                <li><code>PlayService.c</code></li>
+                <li><code>DeadmanHandling.c</code></li>
+                <li><code>AudioService.c</code></li>
+                <li><code>TREATService.c</code></li>
+                <li><code>LEDService.c</code></li>
+                <li><code>EventCheckers.c</code></li>
+                <li><code>KnifeCapSensor.c</code></li>
+                <li><code>CapSense.c</code></li>
+                <li><code>ServoControl.c</code></li>
+                <li><code>ShiftRegister.c</code></li>
+                <li><code>Potentiometer.c</code></li>
+                <li><code>SerialUART.c</code></li>
+            </ul>
+        </div>
+
+    </div>
+
       </div>
     </div>
     </section>
@@ -552,7 +648,6 @@
         <div class="lessons-grid">
 
             <article class="lesson-card">
-                <span class="lesson-number">01 / PROCUREMENT</span>
                 <h3>Don't save your purchases for the end</h3>
                 <p>
                     Be sure to buy your hardware early! It's not fun figuring out what else the project needs when you can count the hours left to the due date rather than the days left. 
@@ -560,7 +655,6 @@
             </article>
 
             <article class="lesson-card">
-                <span class="lesson-number">02 / TEAM ROLES</span>
                 <h3>Find everyone's dedicated role</h3>
                 <p>
                   Find roles for everyone and do your best to take pride in those roles! Having someone you know you can go to for electrical schematics or manufacturing issues is a huge weight off your shoulders. These roles don't have to be strictly rigid though, and should bend as needed. 
@@ -568,7 +662,6 @@
             </article>
 
             <article class="lesson-card">
-                <span class="lesson-number">03 / INCREMENTAL DEVELOPMENT</span>
                 <h3>Test subsystems independently and incrementally</h3>
                 <p>
                     Building and testing incrementally made debugging the event-driven software more manageable. And believe me, you will be debugging, and it's best to know what you know for sure works and in which situation it works. 
@@ -576,7 +669,6 @@
             </article>
 
             <article class="lesson-card">
-                <span class="lesson-number">04 / PROJECT SCOPE</span>
                 <h3>Don't overscope your project</h3>
                 <p>
                   Be sure to scope your project acutely early on &mdash; it's better to be able to expand on a finished project rather than having to descope a project with a deadline closing in. 
