@@ -327,6 +327,7 @@
   const serviceFileName = document.getElementById('serviceFileName');
   const serviceRole = document.getElementById('serviceRole');
   const serviceEvents = document.getElementById('serviceEvents');
+  const serviceEventDescriptions = document.getElementById('serviceEventDescriptions');
   const serviceExplanationTitle = document.getElementById('serviceExplanationTitle');
   const serviceExplanation = document.getElementById('serviceExplanation');
   const supportingModulesSection = document.getElementById('supportingModulesSection');
@@ -1009,6 +1010,47 @@
     }
   };
 
+  const eventDescriptions = {
+    setup: [
+      ['ES_POTENTIOMETER', 'A change in the potentiometer reading updates the selected difficulty.'],
+      ['ES_HANDLE_TOUCH', 'The player grasps the knife handle, initiating the countdown while in selection mode.'],
+      ['ES_HANDLE_RELEASE', 'The player releases the knife handle, cancelling the countdown if it is active.'],
+      ['COUNTDOWN_TIMER', 'The three-second countdown expires, allowing gameplay to begin.']
+    ],
+
+    play: [
+      ['ES_PLAY', 'SetupService activates gameplay and supplies the required number of cuts.'],
+      ['ES_BEAM_UNBROKEN', 'The infrared beam becomes unobstructed, indicating that the knife has been raised sufficiently.'],
+      ['ES_CHOP', 'The chop button is pressed; the service checks the handle and knife position before counting a valid cut.'],
+      ['TIMER_ARM_TIMER', 'A recurring 50 ms timeout advances the timer-arm servo position.'],
+      ['PLAY_TIMER', 'The 60-second gameplay period expires, ending the round and initiating treat dispensing.']
+    ],
+
+    deadman: [
+      ['ES_PLAY', 'Notifies the service that a gameplay round has started.'],
+      ['ES_HANDLE_RELEASE', 'The knife handle is released, starting the three-second grace period.'],
+      ['ES_HANDLE_TOUCH', 'The handle is touched again, cancelling the grace-period timer.'],
+      ['DEADMAN_TIMER', 'The three-second grace period expires; the round is cancelled if the handle remains released.']
+    ],
+
+    audio: [
+      ['ES_AUDIO_*', 'Audio cue events request different sounds, including countdown tones, chopping effects, warnings, and endgame sounds.'],
+      ['ES_TIMEOUT / AUDIO_TIMER', 'The current note duration expires, advancing to the next note or ending the sound sequence.']
+    ],
+
+    treat: [
+      ['ES_DISPENSE_TREATS', 'PlayService requests dispensing and supplies the number of earned treats.'],
+      ['TREAT_TIMER', 'Controls the timed opening and closing of the treat-dispenser servo.'],
+      ['ES_RESET', 'Returns the dispenser to its idle state and closes the servo.']
+    ],
+
+    led: [
+      ['LED count', 'Specifies how many of the six indicator LEDs should be illuminated.'],
+      ['Cut progress', 'Updates the indicator LEDs to represent the remaining cuts required.'],
+      ['CP0 flash interval', 'Controls the 250 ms timing used to flash the LEDs during completion feedback.']
+    ]
+  };
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -1058,17 +1100,40 @@
     }).join('');
   }
 
-  function renderServiceGuide() {
-    if (!serviceSelect || !servicePseudocode) return;
-    const guide = serviceGuides[serviceSelect.value] || serviceGuides.setup;
-    serviceFileName.textContent = guide.file;
-    servicePseudocode.textContent = guide.pseudocode;
-    serviceRole.textContent = guide.role;
-    serviceEvents.textContent = guide.events;
-    serviceExplanationTitle.textContent = guide.title;
-    serviceExplanation.textContent = guide.explanation;
-    renderSupportingModules(guide.supportingModules);
+  
+function renderServiceGuide() {
+  if (!serviceSelect || !servicePseudocode) return;
+
+  const selectedService = serviceGuides[serviceSelect.value]
+    ? serviceSelect.value
+    : 'setup';
+
+  const guide = serviceGuides[selectedService];
+
+  serviceFileName.textContent = guide.file;
+  servicePseudocode.textContent = guide.pseudocode;
+  serviceRole.textContent = guide.role;
+  serviceEvents.textContent = guide.events;
+  serviceExplanationTitle.textContent = guide.title;
+  serviceExplanation.textContent = guide.explanation;
+
+  // Update the event explanations for the selected service.
+  if (serviceEventDescriptions) {
+    const descriptions = eventDescriptions[selectedService] || [];
+
+    serviceEventDescriptions.innerHTML = descriptions.map(
+      ([eventName, description]) => `
+        <p>
+          <strong>${escapeHtml(eventName)}:</strong>
+          ${escapeHtml(description)}
+        </p>
+      `
+    ).join('');
   }
+
+  renderSupportingModules(guide.supportingModules);
+}
+
   if (serviceSelect) {
     serviceSelect.addEventListener('change', renderServiceGuide);
     renderServiceGuide();

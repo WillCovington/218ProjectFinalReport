@@ -1016,3 +1016,51 @@ button { cursor: pointer; }
         height: 500px;
     }
 }
+
+
+/* SERVICE DESCRIPTION ABOVE PSEUDOCODE */
+
+.service-description-header {
+    padding: 26px 28px;
+    background: #1b382c;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.service-description-header h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+.service-description-header p {
+    color: #dce9df;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* EVENT REFERENCE */
+
+.service-event-reference {
+    padding: 24px 28px;
+    background: #173328;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.service-event-reference h4 {
+    color: #c7f36b;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    margin: 0 0 16px;
+}
+
+.service-event-reference p {
+    color: #dce9df;
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 0 0 10px;
+}
+
+.service-event-reference strong {
+    color: #ffffff;
+}
