@@ -286,17 +286,65 @@
             <figcaption><span>FIG. 06</span><div><strong>Dimensioned full CAD</strong><small>Overall assembly dimensions and component layout</small></div></figcaption>
           </figure>
         </div>
-        <div class="story-insert mechanical-notes">
-          <span class="insert-icon" aria-hidden="true">⌁</span>
-          <div>
-              <strong>MECHANICAL INTEGRATION</strong>
-              <p>
-                  The assembled prototype brings together the knife interface,
-                  servo-operated timer arm, and treat dispenser. The gallery
-                  includes photographs of the finished system and its development.
-              </p>
+        <figure class="process-carousel" aria-label="Mechanical process photo carousel">
+          <div class="process-carousel-heading">
+            <div><p class="kicker">PROCESS GALLERY</p><strong>Build documentation</strong></div>
+            <div class="process-carousel-controls">
+              <button type="button" class="process-carousel-button" data-process-prev aria-label="Previous process slide">&#8592;</button>
+              <span class="process-carousel-count" aria-live="polite"><span data-process-current>1</span> / 3</span>
+              <button type="button" class="process-carousel-button" data-process-next aria-label="Next process slide">&#8594;</button>
+            </div>
           </div>
-        </div>
+          <div class="process-carousel-stage">
+            <div class="process-carousel-slide is-active" data-process-slide>
+              <img src="assets/images/Electrical + Prototype.jpg" alt="Electrical and mechanical prototype assembly" loading="lazy">
+              <figcaption><strong>Electrical + Prototype</strong><small>Electrical assembly integrated with the prototype enclosure</small></figcaption>
+            </div>
+            <div class="process-carousel-slide" data-process-slide>
+              <img src="assets/images/Laser Engraving.jpg" alt="Laser engraving process" loading="lazy">
+              <figcaption><strong>Laser Engraving</strong><small>Cutting board and enclosure artwork fabrication</small></figcaption>
+            </div>
+            <div class="process-carousel-slide" data-process-slide>
+              <video src="assets/images/First Mechanical Prototype.mp4" muted autoplay loop playsinline preload="metadata" aria-label="First mechanical prototype in operation"></video>
+              <figcaption><strong>First Mechanical Prototype</strong><small>Visual-only prototype mechanism demonstration</small></figcaption>
+            </div>
+          </div>
+        </figure>
+        <section class="drawing-gallery" aria-labelledby="drawing-gallery-title">
+          <div class="drawing-gallery-heading">
+            <p class="kicker">MECHANICAL DRAWINGS</p>
+            <h3 id="drawing-gallery-title">Part drawings</h3>
+          </div>
+          <div class="drawing-gallery-grid">
+            <a class="drawing-thumbnail" href="assets/images/TREATDrw.pdf" data-drawing-pdf="assets/images/TREATDrw.pdf" data-drawing-title="TREAT dispenser drawing">
+              <span class="drawing-thumbnail-preview"><iframe src="assets/images/TREATDrw.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="TREAT dispenser drawing preview" loading="lazy" tabindex="-1"></iframe></span>
+              <span class="drawing-thumbnail-label">TREAT dispenser</span>
+            </a>
+            <a class="drawing-thumbnail" href="assets/images/timerDrw.pdf" data-drawing-pdf="assets/images/timerDrw.pdf" data-drawing-title="Timer drawing">
+              <span class="drawing-thumbnail-preview"><iframe src="assets/images/timerDrw.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="Timer drawing preview" loading="lazy" tabindex="-1"></iframe></span>
+              <span class="drawing-thumbnail-label">Timer</span>
+            </a>
+            <a class="drawing-thumbnail" href="assets/images/cucumberDrw.pdf" data-drawing-pdf="assets/images/cucumberDrw.pdf" data-drawing-title="Cucumber drawing">
+              <span class="drawing-thumbnail-preview"><iframe src="assets/images/cucumberDrw.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="Cucumber drawing preview" loading="lazy" tabindex="-1"></iframe></span>
+              <span class="drawing-thumbnail-label">Cucumber</span>
+            </a>
+            <a class="drawing-thumbnail" href="assets/images/ChopperDrw.pdf" data-drawing-pdf="assets/images/ChopperDrw.pdf" data-drawing-title="Chopper drawing">
+              <span class="drawing-thumbnail-preview"><iframe src="assets/images/ChopperDrw.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="Chopper drawing preview" loading="lazy" tabindex="-1"></iframe></span>
+              <span class="drawing-thumbnail-label">Chopper</span>
+            </a>
+            <a class="drawing-thumbnail" href="assets/images/boxDrw.pdf" data-drawing-pdf="assets/images/boxDrw.pdf" data-drawing-title="Enclosure drawing">
+              <span class="drawing-thumbnail-preview"><iframe src="assets/images/boxDrw.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="Enclosure drawing preview" loading="lazy" tabindex="-1"></iframe></span>
+              <span class="drawing-thumbnail-label">Enclosure</span>
+            </a>
+          </div>
+        </section>
+        <dialog class="drawing-dialog" data-drawing-dialog aria-labelledby="drawing-dialog-title">
+          <div class="drawing-dialog-header">
+            <h3 id="drawing-dialog-title">Mechanical drawing</h3>
+            <button type="button" class="drawing-dialog-close" data-drawing-close aria-label="Close drawing">×</button>
+          </div>
+          <iframe data-drawing-full title="Full mechanical drawing"></iframe>
+        </dialog>
       </div>
     </section>
 

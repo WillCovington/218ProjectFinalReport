@@ -287,6 +287,58 @@
     if (img.complete) showImage();
   });
 
+  // Mechanical process carousel.
+  document.querySelectorAll('.process-carousel').forEach(carousel => {
+    const slides = [...carousel.querySelectorAll('[data-process-slide]')];
+    const current = carousel.querySelector('[data-process-current]');
+    const previous = carousel.querySelector('[data-process-prev]');
+    const next = carousel.querySelector('[data-process-next]');
+    let index = 0;
+
+    const showSlide = nextIndex => {
+      index = (nextIndex + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle('is-active', slideIndex === index);
+        const video = slide.querySelector('video');
+        if (video) {
+          if (slideIndex === index) video.play().catch(() => {});
+          else video.pause();
+        }
+      });
+      if (current) current.textContent = String(index + 1);
+    };
+
+    previous?.addEventListener('click', () => showSlide(index - 1));
+    next?.addEventListener('click', () => showSlide(index + 1));
+    showSlide(0);
+  });
+
+  const drawingDialog = document.querySelector('[data-drawing-dialog]');
+  if (drawingDialog instanceof HTMLDialogElement) {
+    const drawingFrame = drawingDialog.querySelector('[data-drawing-full]');
+    const drawingTitle = drawingDialog.querySelector('#drawing-dialog-title');
+    const closeDrawing = drawingDialog.querySelector('[data-drawing-close]');
+
+    document.querySelectorAll('[data-drawing-pdf]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const pdf = link.getAttribute('data-drawing-pdf');
+        if (!pdf || !drawingFrame || !drawingTitle) return;
+        drawingTitle.textContent = link.getAttribute('data-drawing-title') || 'Mechanical drawing';
+        drawingFrame.src = pdf;
+        drawingDialog.showModal();
+      });
+    });
+
+    closeDrawing?.addEventListener('click', () => drawingDialog.close());
+    drawingDialog.addEventListener('click', event => {
+      if (event.target === drawingDialog) drawingDialog.close();
+    });
+    drawingDialog.addEventListener('close', () => {
+      if (drawingFrame) drawingFrame.removeAttribute('src');
+    });
+  }
+
   // Interactive labels for the clean mechanical CAD overview.
   document.querySelectorAll('.cad-media-slot').forEach(slot => {
     const img = slot.querySelector('img');
