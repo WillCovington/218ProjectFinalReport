@@ -26,7 +26,9 @@
         <a href="#states">State machine</a>
         <a href="#firmware">Software</a>
         <a href="#bom">BOM</a>
-        <a class="nav-contact" href="#gallery">Gallery <span aria-hidden="true">↗</span></a>
+        <a href="#gallery">Gallery</a>
+        <a href="#lessons">Lessons Learned</a>
+        <a class="nav-contact" href="#credits"> Repo and Credits <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -129,57 +131,68 @@
         <h2>Electrical<br><em>system.</em></h2>
       </div>
       <p class="heading-aside">
-        The final wiring schematic and a reference pinout for the PIC32MX170F256B.
+        The final wiring schematic and a reference pinout for the Cucumber Cutting Frenzy system.
       </p>
     </div>
-
-    <!-- Electrical Schematic -->
+    
+    <!-- Electrical Schematic PDF -->
     <figure class="electrical-figure">
 
-      <img
-        src="assets/schematics/full-system.png"
-        alt="Complete electrical schematic showing PIC32, sensors, servos, LED shift register and buzzer"
-        class="electrical-schematic-image"
-      >
+        <iframe
+            src="assets/schematics/final-electrical-schematic.pdf#view=FitH"
+            title="Complete Cucumber Cutting Frenzy Electrical Schematic"
+            class="electrical-schematic-pdf">
+        </iframe>
 
-      <figcaption>
-        <span>FIG. 02</span>
-        <div>
-          <strong>Complete circuit schematic</strong>
-          <small>Final electrical design and wiring connections</small>
-        </div>
-      </figcaption>
+        <figcaption>
+            <span>FIG. 02</span>
+            <div>
+                <strong>Complete circuit schematic</strong>
+                <small>Final KiCad electrical design and wiring connections</small>
+            </div>
+        </figcaption>
+
+        <a
+            href="assets/schematics/final-electrical-schematic.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="schematic-pdf-link">
+            Open full schematic PDF ↗
+        </a>
 
     </figure>
+
 
 
         <div class="electrical-pinout">
           <div class="pinout-intro">
             <p class="micro-label">PINOUT REFERENCE</p>
             <h3>PIC32 pin assignments</h3>
-            <p>This table combines the connected sensors and actuators with signal direction and classification. It reflects the shared firmware; validate against the final physical wiring.</p>
+            <p>The table identifies PIC32 pins used in the electrical schematic, their connected subsystems, and signal types. Pin connections typically associated with PIC32 setup (such as those for Vss, Vdd, etc.) are omitted. The pin assignments below are those unique to Cucumber Cutting Frenzy.</p>
           </div>
           <div class="pinout-table-scroll">
             <table class="pinout-table">
               <thead><tr><th scope="col">PIC32 pin</th><th scope="col">Connected device / function</th><th scope="col">Direction</th><th scope="col">Signal type</th></tr></thead>
               <tbody>
-                <tr><td><strong>RB12</strong><small>Pin 23 · AN12</small></td><td>Difficulty potentiometer</td><td><span class="io-chip input">Input</span></td><td>Analog (ADC)</td></tr>
                 <tr><td><strong>RB2</strong><small>Pin 6 · AN4</small></td><td>Capacitive knife-handle electrode</td><td><span class="io-chip input">Input</span></td><td>Analog / CTMU sensing</td></tr>
-                <tr><td><strong>RB10*</strong><small>Pin 21</small></td><td>IR break-beam receiver</td><td><span class="io-chip input">Input</span></td><td>Digital</td></tr>
-                <tr><td><strong>RB9</strong><small>Pin 18</small></td><td>Knife / chop pushbutton</td><td><span class="io-chip input">Input</span></td><td>Digital</td></tr>
                 <tr><td><strong>RB3</strong><small>Pin 7 · OC1</small></td><td>Timer-arm servo control</td><td><span class="io-chip output">Output</span></td><td>Digital PWM</td></tr>
+                <tr><td><strong>RB4</strong><small>Pin 11</small></td><td>Buzzer driver MOSFET gate</td><td><span class="io-chip output">Output</span></td><td>Digital control / tone drive</td></tr>
                 <tr><td><strong>RB5</strong><small>Pin 14 · OC2</small></td><td>Treat-dispenser servo control</td><td><span class="io-chip output">Output</span></td><td>Digital PWM</td></tr>
-                <tr><td><strong>RA2</strong><small>Pin 9 · OC4</small></td><td>Piezo buzzer drive</td><td><span class="io-chip output">Output</span></td><td>Digital PWM</td></tr>
                 <tr><td><strong>RB6</strong><small>Pin 15 · SDO2</small></td><td>74HC595 LED register — serial data</td><td><span class="io-chip output">Output</span></td><td>Digital (SPI2)</td></tr>
-                <tr><td><strong>RB15</strong><small>Pin 26 · SCK2</small></td><td>74HC595 LED register — shift clock</td><td><span class="io-chip output">Output</span></td><td>Digital (SPI2)</td></tr>
+                <tr><td><strong>RB9</strong><small>Pin 18</small></td><td>Knife / chop pushbutton</td><td><span class="io-chip input">Input</span></td><td>Digital</td></tr>
+                <tr><td><strong>RB10*</strong><small>Pin 21</small></td><td>IR break-beam receiver</td><td><span class="io-chip input">Input</span></td><td>Digital</td></tr>
                 <tr><td><strong>RB11</strong><small>Pin 22</small></td><td>74HC595 LED register — latch</td><td><span class="io-chip output">Output</span></td><td>Digital (GPIO)</td></tr>
-                <tr><td><strong>RA3</strong><small>Pin 10 · U2TX</small></td><td>Serial diagnostics to computer</td><td><span class="io-chip output">Output</span></td><td>Digital (UART2 TX)</td></tr>
-                <tr><td><strong>RB8</strong><small>Pin 17 · U2RX</small></td><td>Serial commands from computer</td><td><span class="io-chip input">Input</span></td><td>Digital (UART2 RX)</td></tr>
+                <tr><td><strong>RB12</strong><small>Pin 23 · AN12</small></td><td>Difficulty potentiometer</td><td><span class="io-chip input">Input</span></td><td>Analog (ADC)</td></tr>
+                <tr><td><strong>RB13*</strong><small>Pin 24</small></td><td>IR break-beam emitter drive</td><td><span class="io-chip output">Output</span></td><td>Digital</td></tr>
+                <tr><td><strong>RB15</strong><small>Pin 26 · SCK2</small></td><td>74HC595 LED register — shift clock</td><td><span class="io-chip output">Output</span></td><td>Digital (SPI2)</td></tr>
               </tbody>
             </table>
           </div>
         </div>
-        <p class="hardware-note">* Earlier hardware discussions mentioned RB13 for the break-beam, while the shared firmware checks RB10. Confirm the final receiver connection before publishing. The six LEDs are driven through the 74HC595 shift register rather than six independent PIC32 pins.</p>
+      <p class="hardware-note">
+          *The break-beam receiver is read on RB10, while RB13 drives
+          the infrared emitter.
+      </p>
       </div>
     </section>
 
@@ -188,34 +201,150 @@
       <div class="wrap">
         <div class="section-heading">
           <div><p class="kicker">03 / MECHANICAL DESIGN</p><h2>Mechanical<br><em>system.</em></h2></div>
-          <p class="heading-aside">Document the enclosure, knife mechanism, moving timer arm, and treat dispenser. The panels below are reserved for real build photos or CAD views.</p>
+          <p class="heading-aside">The completed assembly combines a knife interface, a servo-driven timer arm, and a treat dispenser within the game enclosure.</p>
         </div>
         <div class="schematic-grid">
           <figure class="media-card media-card-large">
-            <div class="media-slot" data-media-slot>
-              <img src="assets/mechanical/system-assembly.jpg" alt="Photograph or CAD overview of the full mechanical assembly" loading="lazy">
-              <div class="slot-placeholder"><span class="slot-icon" aria-hidden="true">▤</span><strong>MECHANICAL SYSTEM OVERVIEW</strong><span>Add an annotated photo or CAD assembly view</span><code>assets/mechanical/system-assembly.jpg</code></div>
+            <div class="media-slot has-image cad-media-slot" data-media-slot>
+              <img src="assets/images/CAD_wideshot.png" alt="Wide-angle CAD overview of the full mechanical assembly" loading="lazy">
+              <div class="cad-stage" aria-label="Interactive CAD part labels">
+                <button class="cad-hotspot" data-cad-part="egg-timer-indicator" type="button" aria-label="Egg-timer indicator" aria-describedby="label-egg">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip" id="label-egg" role="tooltip"><strong>Egg-timer indicator</strong><small>Visual indication of the 60-second game timer, with a warning zone as the minute runs out.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="progress-indicator-lights" type="button" aria-label="Progress indicator lights" aria-describedby="label-progress">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip" id="label-progress" role="tooltip"><strong>Progress indicator lights</strong><small>Show user progress toward a complete cucumber.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="embedded-ir-sensing" type="button" aria-label="Embedded IR sensing" aria-describedby="label-ir">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip" id="label-ir" role="tooltip"><strong>IR sensing</strong><small>IR sensor and emitter embedded in the cucumber halves sense when the user moves the knife high enough for a complete chop.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="hidden-limit-switch-sensor" type="button" aria-label="Hidden limit switch sensor" aria-describedby="label-limit">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip cad-tooltip-left" id="label-limit" role="tooltip"><strong>Hidden limit switch</strong><small>The limit switch is hidden under the cutting board for a clean design finish.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="level-select" type="button" aria-label="Level select" aria-describedby="label-level">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip" id="label-level" role="tooltip"><strong>Level select</strong><small>This knob, linked to a potentiometer, sets the game difficulty. The knob shape changed in the final product for clarity.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="user-interface" type="button" aria-label="User interface" aria-describedby="label-user">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip" id="label-user" role="tooltip"><strong>User interface</strong><small>The aluminum knife itself acts as the capacitive sensor. The wire is connected underneath the board which limits wire movement and improves mechanical durability. This sensor signals game start and game timeout.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="treat-dispenser" type="button" aria-label="TREAT dispense" aria-describedby="label-treat">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip cad-tooltip-left" id="label-treat" role="tooltip"><strong>TREAT dispense</strong><small>When time is up, a number of Rolos dispense corresponding to the total number of cucumbers fully chopped. TREATs are reloaded from the back.</small></span>
+                </button>
+              </div>
             </div>
-            <figcaption><span>FIG. 03</span><div><strong>Full mechanical assembly</strong><small>Enclosure, actuation, alignment, and player interface</small></div></figcaption>
+            <figcaption><span>FIG. 03</span><div><strong>Full mechanical assembly</strong><small>User interface, electronics box, treat dispense, and progress indication</small></div></figcaption>
           </figure>
-          <figure class="media-card">
-            <div class="media-slot has-image">
-              <img src="assets/images/knife_cut.png" alt="Close-up of the knife cutting mechanism">
+          <figure class="media-card media-card-large gameplay-sequence">
+            <div class="gameplay-steps">
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/chopperUp.png" alt="Knife in the raised position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Knife Up</strong><small>IR not broken and limit switch not pressed</small></div>
+              </div>
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/chopperMid.png" alt="Knife in the partial chop position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Partial Chop</strong><small>IR broken and limit switch not pressed</small></div>
+              </div>
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/chopperDown.png" alt="Knife in the full chop position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Full Chop</strong><small>IR broken and limit switch pressed</small></div>
+              </div>
             </div>
-            <figcaption><span>FIG. 04</span><div><strong>Player interface</strong><small>Knife motion and mechanical clearances</small></div></figcaption>
+            <figcaption><span>FIG. 04</span><div><strong>Gameplay</strong><small>Knife position and sensor states through one chop</small></div></figcaption>
           </figure>
-          <figure class="media-card">
-            <div class="media-slot has-image">
-              <img src="assets/images/treat_dispense.png" alt="Close-up of the servo-actuated treat dispensing mechanism">
+          <figure class="media-card media-card-large dispense-sequence">
+            <div class="gameplay-steps">
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/roloLoad.png" alt="Rolo reward loading position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Rolo Load</strong></div>
+              </div>
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/roloMove.png" alt="Rolo moving into dispensing position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Rolo Move</strong></div>
+              </div>
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/roloDispense.png" alt="Rolo dispensing position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Rolo Dispense</strong></div>
+              </div>
             </div>
-            <figcaption><span>FIG. 05</span><div><strong>Reward dispensing mechanism</strong><small>Open/closed travel, loading, and release path</small></div></figcaption>
+            <figcaption><span>FIG. 05</span><div><strong>TREAT dispense</strong><small>Reward loading, movement, and dispensing sequence</small></div></figcaption>
+          </figure>
+          <figure class="media-card media-card-large">
+            <div class="media-slot has-image">
+              <img src="assets/images/dimensioned full CAD.png" alt="Dimensioned full CAD assembly" loading="lazy">
+            </div>
+            <figcaption><span>FIG. 06</span><div><strong>Dimensioned full CAD</strong><small>Overall assembly dimensions and component layout</small></div></figcaption>
           </figure>
         </div>
-        <div class="story-insert mechanical-notes">
-          <span class="insert-icon" aria-hidden="true">＋</span>
-          <div><strong>ADD YOUR MECHANICAL DESIGN RATIONALE</strong><p>Explain material choices, fabrication, prototype revisions, mounting constraints, and how you calibrated the servo arms and treat path.</p></div>
-          <span class="insert-file">EDIT: index.html · #mechanical</span>
-        </div>
+        <figure class="process-carousel" aria-label="Mechanical process photo carousel">
+          <div class="process-carousel-heading">
+            <div><p class="kicker">PROCESS GALLERY</p><strong>Build documentation</strong></div>
+            <div class="process-carousel-controls">
+              <button type="button" class="process-carousel-button" data-process-prev aria-label="Previous process slide">&#8592;</button>
+              <span class="process-carousel-count" aria-live="polite"><span data-process-current>1</span> / 3</span>
+              <button type="button" class="process-carousel-button" data-process-next aria-label="Next process slide">&#8594;</button>
+            </div>
+          </div>
+          <div class="process-carousel-stage">
+            <div class="process-carousel-slide is-active" data-process-slide>
+              <img src="assets/images/Electrical + Prototype.jpg" alt="Electrical and mechanical prototype assembly" loading="lazy">
+              <figcaption><strong>Electrical + Prototype</strong><small>Electrical assembly integrated with the prototype enclosure</small></figcaption>
+            </div>
+            <div class="process-carousel-slide" data-process-slide>
+              <img src="assets/images/Laser Engraving.jpg" alt="Laser engraving process" loading="lazy">
+              <figcaption><strong>Laser Engraving</strong><small>Cutting board and enclosure artwork fabrication</small></figcaption>
+            </div>
+            <div class="process-carousel-slide" data-process-slide>
+              <video src="assets/images/First Mechanical Prototype.mp4" muted autoplay loop playsinline preload="metadata" aria-label="First mechanical prototype in operation"></video>
+              <figcaption><strong>First Mechanical Prototype</strong><small>Visual-only prototype mechanism demonstration</small></figcaption>
+            </div>
+          </div>
+        </figure>
+        <section class="drawing-gallery" aria-labelledby="drawing-gallery-title">
+          <div class="drawing-gallery-heading">
+            <p class="kicker">MECHANICAL DRAWINGS</p>
+            <h3 id="drawing-gallery-title">Part drawings</h3>
+          </div>
+          <div class="drawing-gallery-grid">
+            <a class="drawing-thumbnail" href="assets/images/TREATDrw.pdf" data-drawing-pdf="assets/images/TREATDrw.pdf" data-drawing-title="TREAT dispenser drawing">
+              <span class="drawing-thumbnail-preview"><iframe src="assets/images/TREATDrw.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="TREAT dispenser drawing preview" loading="lazy" tabindex="-1"></iframe></span>
+              <span class="drawing-thumbnail-label">TREAT dispenser</span>
+            </a>
+            <a class="drawing-thumbnail" href="assets/images/timerDrw.pdf" data-drawing-pdf="assets/images/timerDrw.pdf" data-drawing-title="Timer drawing">
+              <span class="drawing-thumbnail-preview"><iframe src="assets/images/timerDrw.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="Timer drawing preview" loading="lazy" tabindex="-1"></iframe></span>
+              <span class="drawing-thumbnail-label">Timer</span>
+            </a>
+            <a class="drawing-thumbnail" href="assets/images/cucumberDrw.pdf" data-drawing-pdf="assets/images/cucumberDrw.pdf" data-drawing-title="Cucumber drawing">
+              <span class="drawing-thumbnail-preview"><iframe src="assets/images/cucumberDrw.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="Cucumber drawing preview" loading="lazy" tabindex="-1"></iframe></span>
+              <span class="drawing-thumbnail-label">Cucumber</span>
+            </a>
+            <a class="drawing-thumbnail" href="assets/images/ChopperDrw.pdf" data-drawing-pdf="assets/images/ChopperDrw.pdf" data-drawing-title="Chopper drawing">
+              <span class="drawing-thumbnail-preview"><iframe src="assets/images/ChopperDrw.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="Chopper drawing preview" loading="lazy" tabindex="-1"></iframe></span>
+              <span class="drawing-thumbnail-label">Chopper</span>
+            </a>
+            <a class="drawing-thumbnail" href="assets/images/boxDrw.pdf" data-drawing-pdf="assets/images/boxDrw.pdf" data-drawing-title="Enclosure drawing">
+              <span class="drawing-thumbnail-preview"><iframe src="assets/images/boxDrw.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="Enclosure drawing preview" loading="lazy" tabindex="-1"></iframe></span>
+              <span class="drawing-thumbnail-label">Enclosure</span>
+            </a>
+          </div>
+        </section>
+        <dialog class="drawing-dialog" data-drawing-dialog aria-labelledby="drawing-dialog-title">
+          <div class="drawing-dialog-header">
+            <h3 id="drawing-dialog-title">Mechanical drawing</h3>
+            <button type="button" class="drawing-dialog-close" data-drawing-close aria-label="Close drawing">×</button>
+          </div>
+          <iframe data-drawing-full title="Full mechanical drawing"></iframe>
+        </dialog>
       </div>
     </section>
 
@@ -277,6 +406,19 @@
               </select>
               <p id="serviceRole" aria-live="polite">Selects difficulty and starts the game only after a completed countdown.</p>
             </div>
+
+            <!-- SERVICE DESCRIPTION ABOVE PSEUDOCODE -->
+            <div class="service-description-header">
+                <h3 id="serviceExplanationTitle">
+                    SetupService: how a round begins
+                </h3>
+
+                <p id="serviceExplanation">
+                    This service handles difficulty selection,
+                    the countdown, and the transition into gameplay.
+                </p>
+            </div>
+
             <div class="pseudo-label"><span>PSEUDOCODE / LOGIC OVERVIEW</span><span>NOT COMPILED C</span></div>
             <pre id="codeExample"><code id="servicePseudocode">- Setup Service
   - Potentiometer to Difficulty Level Helper Function
@@ -337,7 +479,35 @@
   - Post Setup Service
     - Post event to itself</code></pre>
             <div class="code-footer"><span id="serviceEvents">ES_POTENTIOMETER · ES_HANDLE_TOUCH · COUNTDOWN_TIMER</span><span>PROJECT PSEUDOCODE</span></div>
-            <div class="code-explain"><h3 id="serviceExplanationTitle">SetupService: how a round begins</h3><p id="serviceExplanation">This summary follows the event handling in SetupService.c. The final source code remains the authority for implementation details.</p><a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy" target="_blank" rel="noopener noreferrer">Explore the project repository <span aria-hidden="true">↗</span></a></div>
+      
+    <!-- EVENT REFERENCE -->
+    <div class="service-event-reference">
+        <h4>EVENT REFERENCE</h4>
+        <div id="serviceEventDescriptions">
+            <p>
+                <strong>ES_POTENTIOMETER:</strong>
+                Generated when the difficulty potentiometer changes.
+            </p>
+            <p>
+                <strong>ES_HANDLE_TOUCH:</strong>
+                Generated when the player touches the knife handle.
+            </p>
+            <p>
+                <strong>COUNTDOWN_TIMER:</strong>
+                Timer expiration that signals the end of the
+                three-second countdown.
+            </p>
+        </div>
+    </div>
+
+      <div class="code-explain">
+          <a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy"
+            target="_blank"
+            rel="noopener noreferrer">
+              Explore the project repository
+              <span aria-hidden="true">↗</span>
+          </a>
+      </div>
           </div>
         <div class="supporting-modules" id="supportingModulesSection" hidden>
           <div class="supporting-modules-header">
@@ -346,7 +516,103 @@
           </div>
           <div class="supporting-modules-list" id="supportingModulesList"></div>
         </div>
-        <div class="architecture-note"><span>BEHIND THE SCENES</span><p><strong>Additional modules:</strong> <code>EventCheckers.c</code>, <code>KnifeCapSensor.c</code>, <code>CapSense.c</code>, <code>ServoControl.c</code>, <code>LEDService.c</code>, <code>ShiftRegister.c</code>, <code>Potentiometer.c</code>, and <code>SerialUART.c</code>. These convert physical signals into events and drive the hardware. The dropdown also includes <code>LEDService</code> as a support module.</p></div>
+
+    <!-- SOURCE CODE AND HEADER FILES -->
+    <div class="source-files-section">
+
+        <div class="source-files-heading">
+            <span class="micro-label">SOURCE CODE REFERENCE</span>
+            <h3>Source Code &amp; Header Files</h3>
+            <p>
+                The full source code for Cucumber Cutting Frenzy is available below. 
+            </p>
+        </div>
+
+        <div class="source-files-grid">
+
+            <div class="source-file-card">
+                <span class="source-file-type">PROJECT HEADERS / .H</span>
+                <h4>Project Header Files</h4>
+                <p>
+                    Function declarations, shared definitions,
+                    constants, and interfaces for the game's
+                    software modules.
+                </p>
+                <a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy/tree/main/ProjectHeaders"
+                  target="_blank" rel="noopener noreferrer">
+                    View ProjectHeaders ↗
+                </a>
+            </div>
+
+            <div class="source-file-card">
+                <span class="source-file-type">PROJECT SOURCE / .C</span>
+                <h4>Project Source Files</h4>
+                <p>
+                    Implementations of the game services,
+                    event checkers, sensors, servo control,
+                    and other hardware drivers.
+                </p>
+                <a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy/tree/main/ProjectSource"
+                  target="_blank" rel="noopener noreferrer">
+                    View ProjectSource ↗
+                </a>
+            </div>
+
+            <div class="source-file-card">
+                <span class="source-file-type">FRAMEWORK HEADERS / .H</span>
+                <h4>Framework Header Files</h4>
+                <p>
+                    Interfaces and definitions for the underlying
+                    Events and Services framework.
+                </p>
+                <a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy/tree/main/FrameworkHeaders"
+                  target="_blank" rel="noopener noreferrer">
+                    View FrameworkHeaders ↗
+                </a>
+            </div>
+
+            <div class="source-file-card">
+                <span class="source-file-type">FRAMEWORK SOURCE / .C</span>
+                <h4>Framework Source Files</h4>
+                <p>
+                    Source code supporting event distribution,
+                    service execution, timers, and other
+                    framework functionality.
+                </p>
+                <a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy/tree/main/FrameworkSource"
+                  target="_blank" rel="noopener noreferrer">
+                    View FrameworkSource ↗
+                </a>
+            </div>
+
+        </div>
+
+        <div class="source-module-list">
+            <h4>Documented Project Modules</h4>
+            <p>
+                The following project source modules are described
+                in the software architecture and pseudocode above.
+            </p>
+
+            <ul>
+                <li><code>SetupService.c</code></li>
+                <li><code>PlayService.c</code></li>
+                <li><code>DeadmanHandling.c</code></li>
+                <li><code>AudioService.c</code></li>
+                <li><code>TREATService.c</code></li>
+                <li><code>LEDService.c</code></li>
+                <li><code>EventCheckers.c</code></li>
+                <li><code>KnifeCapSensor.c</code></li>
+                <li><code>CapSense.c</code></li>
+                <li><code>ServoControl.c</code></li>
+                <li><code>ShiftRegister.c</code></li>
+                <li><code>Potentiometer.c</code></li>
+                <li><code>SerialUART.c</code></li>
+            </ul>
+        </div>
+
+    </div>
+
       </div>
     </div>
     </section>
@@ -450,7 +716,7 @@
             <span>FIG. 07</span>
             <div>
                 <strong>Prototype and integration</strong>
-                <small>The gang when our project needed some impromptu love and care</small>
+                <small>The gang when our project needed some impromptu love and care (cr. Joshua Phelps).</small>
             </div>
         </figcaption>
     </figure>
@@ -466,7 +732,7 @@
             <span>FIG. 08</span>
             <div>
                 <strong>Gameplay experience</strong>
-                <small>Will giving a breakdown of how the game works</small>
+                <small>Will giving a breakdown of how the game works (cr. Joshua Phelps).</small>
             </div>
         </figcaption>
     </figure>
@@ -475,32 +741,77 @@
 </section>
 
 
-    <section class="closing section-dark" id="team"><div class="wrap closing-grid"><div><p class="kicker kicker-lime">07 / REFLECTION</p><h2>Built to play.<br><em>Designed to learn.</em></h2><p>This project brings together real-time software, sensor characterization, electrical integration, and mechanical design through one interactive experience.</p><div class="closing-actions"><a class="btn btn-lime" href="https://github.com/Sanjith1009/cucumber-cutting-frenzy" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a><a class="btn btn-outline-light" href="#top">Back to top ↑</a></div></div>
-<aside class="closing-note">
-    <span>OUR FINAL WORD</span>
-    <h3>Lessons Learned &amp; Team Credits</h3>
+<!-- LESSONS LEARNED SECTION -->
+<section class="closing section-dark" id="lessons">
+    <div class="wrap">
 
-    <h4>Lessons Learned and Team Strengths</h4>
-    <ul class="lessons-list">
-        <li>
-            Be sure to buy your hardware early! It's not fun figuring out what else the project needs when you can count the hours left to the due date rather than the days left. 
-        </li>
-        <li>
-            Find roles for everyone and do your best to take pride in those roles! Having someone you know you can go to for electrical schematics or manufacturing issues is a huge weight off your shoulders. 
-        </li>
-        <li>
-            Building and testing incrementally made debugging
-            the event-driven software more manageable.
-        </li>
-        <li>
-            Be sure to scope your project acutely &mdash; it's better to be able to expand on a finished project rather than having to descope a project with a deadline closing in. 
-        </li>
-    </ul>
+        <div class="section-heading">
+            <div>
+                <p class="kicker kicker-lime">08 / LESSONS LEARNED</p>
+            </div>
 
-    <h4>Project Team</h4>
-    <p>Becky Miller, Sanjith Menon, and Will Covington</p>
-</aside>
-</div></section>
+            <p class="heading-aside">
+                All 218 projects are a rush against time, and how you spend that time is vital. Here are some lessons that our team learned &mdash; and sometimes relearned &mdash; while building Cucumber Cutting Frenzy. 
+            </p>
+        </div>
+
+        <div class="lessons-grid">
+
+            <article class="lesson-card">
+                <h3>Don't save your purchases for the end</h3>
+                <p>
+                    Be sure to buy your hardware early! It's not fun figuring out what else the project needs when you can count the hours left to the due date rather than the days left. 
+                </p>
+            </article>
+
+            <article class="lesson-card">
+                <h3>Find everyone's dedicated role</h3>
+                <p>
+                  Find roles for everyone and do your best to take pride in those roles! Having someone you know you can go to for electrical schematics or manufacturing issues is a huge weight off your shoulders. These roles don't have to be strictly rigid though, and should bend as needed. 
+                </p>
+            </article>
+
+            <article class="lesson-card">
+                <h3>Test subsystems independently and incrementally</h3>
+                <p>
+                    Building and testing incrementally made debugging the event-driven software more manageable. And believe me, you will be debugging, and it's best to know what you know for sure works and in which situation it works. 
+                </p>
+            </article>
+
+            <article class="lesson-card">
+                <h3>Don't overscope your project</h3>
+                <p>
+                  Be sure to scope your project acutely early on &mdash; it's better to be able to expand on a finished project rather than having to descope a project with a deadline closing in. 
+                </p>
+            </article>
+
+        </div>
+
+        <div class="lessons-footer" id="credits">
+            <div>
+                <span class="micro-label">THE TEAM</span>
+                <h3>Project Credits</h3>
+                <p>Becky Miller, Sanjith Menon, and Will Covington</p>
+            </div>
+
+            <div class="closing-actions">
+                <a class="btn btn-lime"
+                   href="https://github.com/Sanjith1009/cucumber-cutting-frenzy"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View source on GitHub ↗
+                </a>
+
+                <a class="btn btn-outline-light" href="#top">
+                    Back to top ↑
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><a class="footer-brand" href="#top">CUCUMBER CUTTING FRENZY</a><span>PROJECT DOCUMENTATION / 2026</span><a href="https://github.com/Sanjith1009/cucumber-cutting-frenzy" target="_blank" rel="noopener noreferrer">SOURCE CODE ↗</a></div></footer>
 </body>

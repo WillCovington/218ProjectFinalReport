@@ -287,6 +287,101 @@
     if (img.complete) showImage();
   });
 
+  // Mechanical process carousel.
+  document.querySelectorAll('.process-carousel').forEach(carousel => {
+    const slides = [...carousel.querySelectorAll('[data-process-slide]')];
+    const current = carousel.querySelector('[data-process-current]');
+    const previous = carousel.querySelector('[data-process-prev]');
+    const next = carousel.querySelector('[data-process-next]');
+    let index = 0;
+
+    const showSlide = nextIndex => {
+      index = (nextIndex + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle('is-active', slideIndex === index);
+        const video = slide.querySelector('video');
+        if (video) {
+          if (slideIndex === index) video.play().catch(() => {});
+          else video.pause();
+        }
+      });
+      if (current) current.textContent = String(index + 1);
+    };
+
+    previous?.addEventListener('click', () => showSlide(index - 1));
+    next?.addEventListener('click', () => showSlide(index + 1));
+    showSlide(0);
+  });
+
+  const drawingDialog = document.querySelector('[data-drawing-dialog]');
+  if (drawingDialog instanceof HTMLDialogElement) {
+    const drawingFrame = drawingDialog.querySelector('[data-drawing-full]');
+    const drawingTitle = drawingDialog.querySelector('#drawing-dialog-title');
+    const closeDrawing = drawingDialog.querySelector('[data-drawing-close]');
+
+    document.querySelectorAll('[data-drawing-pdf]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const pdf = link.getAttribute('data-drawing-pdf');
+        if (!pdf || !drawingFrame || !drawingTitle) return;
+        drawingTitle.textContent = link.getAttribute('data-drawing-title') || 'Mechanical drawing';
+        drawingFrame.src = pdf;
+        drawingDialog.showModal();
+      });
+    });
+
+    closeDrawing?.addEventListener('click', () => drawingDialog.close());
+    drawingDialog.addEventListener('click', event => {
+      if (event.target === drawingDialog) drawingDialog.close();
+    });
+    drawingDialog.addEventListener('close', () => {
+      if (drawingFrame) drawingFrame.removeAttribute('src');
+    });
+  }
+
+  // Interactive labels for the clean mechanical CAD overview.
+  document.querySelectorAll('.cad-media-slot').forEach(slot => {
+    const img = slot.querySelector('img');
+    const stage = slot.querySelector('.cad-stage');
+    if (!img || !stage) return;
+
+    const sizeContainedImage = () => {
+      const slotRect = slot.getBoundingClientRect();
+      if (!img.naturalWidth || !img.naturalHeight || !slotRect.width || !slotRect.height) return;
+      const scale = Math.min(slotRect.width / img.naturalWidth, slotRect.height / img.naturalHeight);
+      const width = img.naturalWidth * scale;
+      const height = img.naturalHeight * scale;
+      stage.style.width = `${width}px`;
+      stage.style.height = `${height}px`;
+      stage.style.left = `${(slotRect.width - width) / 2}px`;
+      stage.style.top = `${(slotRect.height - height) / 2}px`;
+    };
+
+    img.addEventListener('load', sizeContainedImage);
+    if (img.complete) sizeContainedImage();
+    window.addEventListener('resize', sizeContainedImage);
+
+    const hotspots = [...stage.querySelectorAll('.cad-hotspot')];
+    const deactivateAll = except => {
+      hotspots.forEach(hotspot => {
+        if (hotspot !== except) hotspot.classList.remove('is-active');
+      });
+    };
+
+    hotspots.forEach(hotspot => {
+      hotspot.addEventListener('click', event => {
+        event.stopPropagation();
+        const active = hotspot.classList.toggle('is-active');
+        deactivateAll(active ? hotspot : null);
+      });
+      hotspot.addEventListener('keydown', event => {
+        if (event.key === 'Escape') hotspot.classList.remove('is-active');
+      });
+    });
+
+    document.addEventListener('click', () => deactivateAll(null));
+  });
+
   // Collapsible mobile navigation.
   const menuToggle = document.getElementById('menuToggle');
   const primaryNav = document.getElementById('primaryNav');
@@ -327,6 +422,7 @@
   const serviceFileName = document.getElementById('serviceFileName');
   const serviceRole = document.getElementById('serviceRole');
   const serviceEvents = document.getElementById('serviceEvents');
+  const serviceEventDescriptions = document.getElementById('serviceEventDescriptions');
   const serviceExplanationTitle = document.getElementById('serviceExplanationTitle');
   const serviceExplanation = document.getElementById('serviceExplanation');
   const supportingModulesSection = document.getElementById('supportingModulesSection');
@@ -1009,6 +1105,47 @@
     }
   };
 
+  const eventDescriptions = {
+    setup: [
+      ['ES_POTENTIOMETER', 'A change in the potentiometer reading updates the selected difficulty.'],
+      ['ES_HANDLE_TOUCH', 'The player grasps the knife handle, initiating the countdown while in selection mode.'],
+      ['ES_HANDLE_RELEASE', 'The player releases the knife handle, cancelling the countdown if it is active.'],
+      ['COUNTDOWN_TIMER', 'The three-second countdown expires, allowing gameplay to begin.']
+    ],
+
+    play: [
+      ['ES_PLAY', 'SetupService activates gameplay and supplies the required number of cuts.'],
+      ['ES_BEAM_UNBROKEN', 'The infrared beam becomes unobstructed, indicating that the knife has been raised sufficiently.'],
+      ['ES_CHOP', 'The chop button is pressed; the service checks the handle and knife position before counting a valid cut.'],
+      ['TIMER_ARM_TIMER', 'A recurring 50 ms timeout advances the timer-arm servo position.'],
+      ['PLAY_TIMER', 'The 60-second gameplay period expires, ending the round and initiating treat dispensing.']
+    ],
+
+    deadman: [
+      ['ES_PLAY', 'Notifies the service that a gameplay round has started.'],
+      ['ES_HANDLE_RELEASE', 'The knife handle is released, starting the three-second grace period.'],
+      ['ES_HANDLE_TOUCH', 'The handle is touched again, cancelling the grace-period timer.'],
+      ['DEADMAN_TIMER', 'The three-second grace period expires; the round is cancelled if the handle remains released.']
+    ],
+
+    audio: [
+      ['ES_AUDIO_*', 'Audio cue events request different sounds, including countdown tones, chopping effects, warnings, and endgame sounds.'],
+      ['ES_TIMEOUT / AUDIO_TIMER', 'The current note duration expires, advancing to the next note or ending the sound sequence.']
+    ],
+
+    treat: [
+      ['ES_DISPENSE_TREATS', 'PlayService requests dispensing and supplies the number of earned treats.'],
+      ['TREAT_TIMER', 'Controls the timed opening and closing of the treat-dispenser servo.'],
+      ['ES_RESET', 'Returns the dispenser to its idle state and closes the servo.']
+    ],
+
+    led: [
+      ['LED count', 'Specifies how many of the six indicator LEDs should be illuminated.'],
+      ['Cut progress', 'Updates the indicator LEDs to represent the remaining cuts required.'],
+      ['CP0 flash interval', 'Controls the 250 ms timing used to flash the LEDs during completion feedback.']
+    ]
+  };
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -1058,17 +1195,40 @@
     }).join('');
   }
 
-  function renderServiceGuide() {
-    if (!serviceSelect || !servicePseudocode) return;
-    const guide = serviceGuides[serviceSelect.value] || serviceGuides.setup;
-    serviceFileName.textContent = guide.file;
-    servicePseudocode.textContent = guide.pseudocode;
-    serviceRole.textContent = guide.role;
-    serviceEvents.textContent = guide.events;
-    serviceExplanationTitle.textContent = guide.title;
-    serviceExplanation.textContent = guide.explanation;
-    renderSupportingModules(guide.supportingModules);
+  
+function renderServiceGuide() {
+  if (!serviceSelect || !servicePseudocode) return;
+
+  const selectedService = serviceGuides[serviceSelect.value]
+    ? serviceSelect.value
+    : 'setup';
+
+  const guide = serviceGuides[selectedService];
+
+  serviceFileName.textContent = guide.file;
+  servicePseudocode.textContent = guide.pseudocode;
+  serviceRole.textContent = guide.role;
+  serviceEvents.textContent = guide.events;
+  serviceExplanationTitle.textContent = guide.title;
+  serviceExplanation.textContent = guide.explanation;
+
+  // Update the event explanations for the selected service.
+  if (serviceEventDescriptions) {
+    const descriptions = eventDescriptions[selectedService] || [];
+
+    serviceEventDescriptions.innerHTML = descriptions.map(
+      ([eventName, description]) => `
+        <p>
+          <strong>${escapeHtml(eventName)}:</strong>
+          ${escapeHtml(description)}
+        </p>
+      `
+    ).join('');
   }
+
+  renderSupportingModules(guide.supportingModules);
+}
+
   if (serviceSelect) {
     serviceSelect.addEventListener('change', renderServiceGuide);
     renderServiceGuide();
