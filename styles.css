@@ -195,6 +195,34 @@ button { cursor: pointer; }
 .media-slot>img, .state-image-slot>img { display:none; width:100%;height:100%;object-fit:contain;background:white; }
 .media-slot.has-image>img, .state-image-slot.has-image>img { display:block; }
 .media-slot.has-image .slot-placeholder, .state-image-slot.has-image .state-fallback { display:none; }
+.cad-media-slot { overflow:hidden; }
+.cad-stage { position:absolute; z-index:2; }
+.cad-hotspot { position:absolute; width:28px; height:28px; padding:0; border:0; border-radius:50%; background:transparent; color:var(--pine); transform:translate(-50%,-50%); }
+.cad-hotspot-dot { position:absolute; left:50%; top:50%; width:12px; height:12px; transform:translate(-50%,-50%); border:2px solid #fff; border-radius:50%; background:#4f7e4e; box-shadow:0 0 0 2px #1a3429,0 2px 8px #0007; transition:transform .14s,background .14s; }
+.cad-hotspot:hover .cad-hotspot-dot,.cad-hotspot:focus-visible .cad-hotspot-dot,.cad-hotspot.is-active .cad-hotspot-dot { transform:translate(-50%,-50%) scale(1.25); background:var(--lime-deep); }
+.cad-tooltip { position:absolute; left:24px; top:50%; transform:translateY(-50%) translateX(-4px); width:max-content; max-width:320px; padding:9px 11px; border:1px solid #b9cbb2; border-radius:4px; background:#fff; color:#183027; box-shadow:0 5px 18px #0b1d1938; font:800 11px var(--mono); line-height:1.25; letter-spacing:.01em; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .12s,transform .12s,visibility .12s; }
+.cad-tooltip strong { display:block; margin-bottom:4px; }
+.cad-tooltip small { display:block; max-width:298px; color:#536159; font:500 12px/1.45 var(--font); letter-spacing:0; }
+.cad-tooltip::before { content:""; position:absolute; right:100%; top:50%; width:8px; height:2px; transform:translateY(-50%); background:#b9cbb2; }
+.cad-tooltip-left { left:auto; right:24px; transform:translateY(-50%) translateX(4px); }
+.cad-tooltip-left::before { right:auto; left:100%; }
+.cad-hotspot:hover .cad-tooltip,.cad-hotspot:focus-visible .cad-tooltip,.cad-hotspot.is-active .cad-tooltip { opacity:1; visibility:visible; transform:translateY(-50%) translateX(0); }
+.cad-stage {
+  --egg-timer-indicator-x:44%; --egg-timer-indicator-y:19%;
+  --progress-indicator-lights-x:35%; --progress-indicator-lights-y:34%;
+  --embedded-ir-sensing-x:49%; --embedded-ir-sensing-y:43%;
+  --hidden-limit-switch-sensor-x:57%; --hidden-limit-switch-sensor-y:46%;
+  --level-select-x:61%; --level-select-y:62%;
+  --user-interface-x:35%; --user-interface-y:52%;
+  --treat-dispenser-x:59%; --treat-dispenser-y:85%;
+}
+.cad-hotspot[data-cad-part="egg-timer-indicator"] { left:var(--egg-timer-indicator-x); top:var(--egg-timer-indicator-y); }
+.cad-hotspot[data-cad-part="progress-indicator-lights"] { left:var(--progress-indicator-lights-x); top:var(--progress-indicator-lights-y); }
+.cad-hotspot[data-cad-part="embedded-ir-sensing"] { left:var(--embedded-ir-sensing-x); top:var(--embedded-ir-sensing-y); }
+.cad-hotspot[data-cad-part="hidden-limit-switch-sensor"] { left:var(--hidden-limit-switch-sensor-x); top:var(--hidden-limit-switch-sensor-y); }
+.cad-hotspot[data-cad-part="level-select"] { left:var(--level-select-x); top:var(--level-select-y); }
+.cad-hotspot[data-cad-part="user-interface"] { left:var(--user-interface-x); top:var(--user-interface-y); }
+.cad-hotspot[data-cad-part="treat-dispenser"] { left:var(--treat-dispenser-x); top:var(--treat-dispenser-y); }
 .slot-placeholder { position:absolute; inset:13px; border:2px dashed #bed0bb; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:22px; }
 .slot-icon { color:#7fa17e; font-size:48px; font-weight:300; line-height:1; margin-bottom:6px; }
 .slot-placeholder strong { color:#426e4c; font:800 11px var(--mono);letter-spacing:.11em; }
@@ -204,6 +232,26 @@ button { cursor: pointer; }
 .media-card figcaption>span {flex:0 0 auto;font:800 10px var(--mono);color:#5d8e67;padding-top:4px; }
 .media-card figcaption strong { display:block;font-size:15px;margin-bottom:5px; }
 .media-card figcaption small {color:#879084;font-size:12px;}
+.gameplay-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:#d7ddd1; }
+.gameplay-step { min-width:0; background:#fff; }
+.gameplay-step .media-slot { height:260px; }
+.gameplay-step .media-slot > img { object-fit:contain; object-position:center; }
+.gameplay-sequence .gameplay-step:nth-child(1) .media-slot > img,
+.gameplay-sequence .gameplay-step:nth-child(3) .media-slot > img {
+  width:82%;
+  height:82%;
+  margin:9%;
+}
+.gameplay-step-label { min-height:88px; padding:16px 18px; display:flex; flex-direction:column; justify-content:center; }
+.gameplay-step-label strong { margin-bottom:5px; font-size:15px; }
+.gameplay-step-label small { color:#879084; font-size:12px; line-height:1.45; }
+.section#mechanical .schematic-grid { gap:8px; }
+.section#mechanical .media-card-large .media-slot { height:340px; }
+.section#mechanical .media-card figcaption { padding:14px 16px; }
+.section#mechanical .gameplay-steps { gap:0; }
+.section#mechanical .gameplay-step .media-slot { height:210px; }
+.section#mechanical .gameplay-step-label { min-height:72px; padding:10px 14px; }
+.section#mechanical .dispense-sequence .gameplay-step-label { min-height:52px; }
 .helper-text { color:#6b7d6c;font-size:12px;margin:22px 0 0;line-height:1.7; }
 .helper-text code { font: 11px var(--mono); background:#e5ecd9;padding:3px 6px; }
 /* STATES */
@@ -342,6 +390,12 @@ button { cursor: pointer; }
  .closing-grid {grid-template-columns:1fr;gap:44px;}
 }
 @media (max-width: 560px) {
+ .gameplay-steps { grid-template-columns:1fr; }
+ .gameplay-step .media-slot { height:220px; }
+ .section#mechanical .media-card-large .media-slot { height:300px; }
+ .section#mechanical .gameplay-step .media-slot { height:190px; }
+ .section#mechanical .schematic-grid { gap:6px; }
+ .section#mechanical .media-card figcaption { padding:12px 14px; }
  .brand-sub{font-size:9px;}
  .hero-grid{padding-top:50px;}
  .hero h1 {font-size:clamp(60px,15vw,92px);}

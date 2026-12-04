@@ -287,6 +287,49 @@
     if (img.complete) showImage();
   });
 
+  // Interactive labels for the clean mechanical CAD overview.
+  document.querySelectorAll('.cad-media-slot').forEach(slot => {
+    const img = slot.querySelector('img');
+    const stage = slot.querySelector('.cad-stage');
+    if (!img || !stage) return;
+
+    const sizeContainedImage = () => {
+      const slotRect = slot.getBoundingClientRect();
+      if (!img.naturalWidth || !img.naturalHeight || !slotRect.width || !slotRect.height) return;
+      const scale = Math.min(slotRect.width / img.naturalWidth, slotRect.height / img.naturalHeight);
+      const width = img.naturalWidth * scale;
+      const height = img.naturalHeight * scale;
+      stage.style.width = `${width}px`;
+      stage.style.height = `${height}px`;
+      stage.style.left = `${(slotRect.width - width) / 2}px`;
+      stage.style.top = `${(slotRect.height - height) / 2}px`;
+    };
+
+    img.addEventListener('load', sizeContainedImage);
+    if (img.complete) sizeContainedImage();
+    window.addEventListener('resize', sizeContainedImage);
+
+    const hotspots = [...stage.querySelectorAll('.cad-hotspot')];
+    const deactivateAll = except => {
+      hotspots.forEach(hotspot => {
+        if (hotspot !== except) hotspot.classList.remove('is-active');
+      });
+    };
+
+    hotspots.forEach(hotspot => {
+      hotspot.addEventListener('click', event => {
+        event.stopPropagation();
+        const active = hotspot.classList.toggle('is-active');
+        deactivateAll(active ? hotspot : null);
+      });
+      hotspot.addEventListener('keydown', event => {
+        if (event.key === 'Escape') hotspot.classList.remove('is-active');
+      });
+    });
+
+    document.addEventListener('click', () => deactivateAll(null));
+  });
+
   // Collapsible mobile navigation.
   const menuToggle = document.getElementById('menuToggle');
   const primaryNav = document.getElementById('primaryNav');

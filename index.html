@@ -205,23 +205,85 @@
         </div>
         <div class="schematic-grid">
           <figure class="media-card media-card-large">
-            <div class="media-slot" data-media-slot>
-              <img src="assets/mechanical/system-assembly.jpg" alt="Photograph or CAD overview of the full mechanical assembly" loading="lazy">
-              <div class="slot-placeholder"><span class="slot-icon" aria-hidden="true">▤</span><strong>MECHANICAL SYSTEM OVERVIEW</strong><span>Add an annotated photo or CAD assembly view</span><code>assets/mechanical/system-assembly.jpg</code></div>
+            <div class="media-slot has-image cad-media-slot" data-media-slot>
+              <img src="assets/images/CAD_wideshot.png" alt="Wide-angle CAD overview of the full mechanical assembly" loading="lazy">
+              <div class="cad-stage" aria-label="Interactive CAD part labels">
+                <button class="cad-hotspot" data-cad-part="egg-timer-indicator" type="button" aria-label="Egg-timer indicator" aria-describedby="label-egg">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip" id="label-egg" role="tooltip"><strong>Egg-timer indicator</strong><small>Visual indication of the 60-second game timer, with a warning zone as the minute runs out.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="progress-indicator-lights" type="button" aria-label="Progress indicator lights" aria-describedby="label-progress">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip" id="label-progress" role="tooltip"><strong>Progress indicator lights</strong><small>Show user progress toward a complete cucumber.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="embedded-ir-sensing" type="button" aria-label="Embedded IR sensing" aria-describedby="label-ir">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip" id="label-ir" role="tooltip"><strong>IR sensing</strong><small>IR sensor and emitter embedded in the cucumber halves sense when the user moves the knife high enough for a complete chop.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="hidden-limit-switch-sensor" type="button" aria-label="Hidden limit switch sensor" aria-describedby="label-limit">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip cad-tooltip-left" id="label-limit" role="tooltip"><strong>Hidden limit switch</strong><small>The limit switch is hidden under the cutting board for a clean design finish.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="level-select" type="button" aria-label="Level select" aria-describedby="label-level">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip" id="label-level" role="tooltip"><strong>Level select</strong><small>This knob, linked to a potentiometer, sets the game difficulty. The knob shape changed in the final product for clarity.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="user-interface" type="button" aria-label="User interface" aria-describedby="label-user">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip" id="label-user" role="tooltip"><strong>User interface</strong><small>The aluminum knife itself acts as the capacitive sensor. The wire is connected underneath the board which limits wire movement and improves mechanical durability. This sensor signals game start and game timeout.</small></span>
+                </button>
+                <button class="cad-hotspot" data-cad-part="treat-dispenser" type="button" aria-label="TREAT dispense" aria-describedby="label-treat">
+                  <span class="cad-hotspot-dot" aria-hidden="true"></span><span class="cad-tooltip cad-tooltip-left" id="label-treat" role="tooltip"><strong>TREAT dispense</strong><small>When time is up, a number of Rolos dispense corresponding to the total number of cucumbers fully chopped. TREATs are reloaded from the back.</small></span>
+                </button>
+              </div>
             </div>
-            <figcaption><span>FIG. 03</span><div><strong>Full mechanical assembly</strong><small>Enclosure, actuation, alignment, and player interface</small></div></figcaption>
+            <figcaption><span>FIG. 03</span><div><strong>Full mechanical assembly</strong><small>User interface, electronics box, treat dispense, and progress indication</small></div></figcaption>
           </figure>
-          <figure class="media-card">
-            <div class="media-slot has-image">
-              <img src="assets/images/knife_cut.png" alt="Close-up of the knife cutting mechanism">
+          <figure class="media-card media-card-large gameplay-sequence">
+            <div class="gameplay-steps">
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/chopperUp.png" alt="Knife in the raised position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Knife Up</strong><small>IR not broken and limit switch not pressed</small></div>
+              </div>
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/chopperMid.png" alt="Knife in the partial chop position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Partial Chop</strong><small>IR broken and limit switch not pressed</small></div>
+              </div>
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/chopperDown.png" alt="Knife in the full chop position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Full Chop</strong><small>IR broken and limit switch pressed</small></div>
+              </div>
             </div>
-            <figcaption><span>FIG. 04</span><div><strong>Player interface</strong><small>Knife motion and mechanical clearances</small></div></figcaption>
+            <figcaption><span>FIG. 04</span><div><strong>Gameplay</strong><small>Knife position and sensor states through one chop</small></div></figcaption>
           </figure>
-          <figure class="media-card">
-            <div class="media-slot has-image">
-              <img src="assets/images/treat_dispense.png" alt="Close-up of the servo-actuated treat dispensing mechanism">
+          <figure class="media-card media-card-large dispense-sequence">
+            <div class="gameplay-steps">
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/roloLoad.png" alt="Rolo reward loading position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Rolo Load</strong></div>
+              </div>
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/roloMove.png" alt="Rolo moving into dispensing position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Rolo Move</strong></div>
+              </div>
+              <div class="gameplay-step">
+                <div class="media-slot has-image">
+                  <img src="assets/images/roloDispense.png" alt="Rolo dispensing position" loading="lazy">
+                </div>
+                <div class="gameplay-step-label"><strong>Rolo Dispense</strong></div>
+              </div>
             </div>
-            <figcaption><span>FIG. 05</span><div><strong>Reward dispensing mechanism</strong><small>Open/closed travel, loading, and release path</small></div></figcaption>
+            <figcaption><span>FIG. 05</span><div><strong>TREAT dispense</strong><small>Reward loading, movement, and dispensing sequence</small></div></figcaption>
+          </figure>
+          <figure class="media-card media-card-large">
+            <div class="media-slot has-image">
+              <img src="assets/images/dimensioned full CAD.png" alt="Dimensioned full CAD assembly" loading="lazy">
+            </div>
+            <figcaption><span>FIG. 06</span><div><strong>Dimensioned full CAD</strong><small>Overall assembly dimensions and component layout</small></div></figcaption>
           </figure>
         </div>
         <div class="story-insert mechanical-notes">
